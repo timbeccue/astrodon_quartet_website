@@ -1,37 +1,37 @@
 // Gallery images data
 const galleryImages = [
     {
-        src: 'assets/images/community-page/amelia-demonstration.webp',
+        src: 'assets/images/community-page/amelia-demonstration-thumb.webp',
         fullSize: 'assets/images/community-page/amelia-demonstration.webp',
         alt: 'Amelia showing students what her sheet music looks like',
         caption: 'Amelia showing students what her sheet music looks like'
     },
     {
-        src: 'assets/images/community-page/greeting-students.webp',
+        src: 'assets/images/community-page/greeting-students-thumb.webp',
         fullSize: 'assets/images/community-page/greeting-students.webp',
         alt: 'Talking to students after a school concert',
         caption: 'Talking to students after a school concert'
     },
     {
-        src: 'assets/images/community-page/learning-notes.webp',
+        src: 'assets/images/community-page/learning-notes-thumb.webp',
         fullSize: 'assets/images/community-page/learning-notes.webp',
         alt: 'Students learning to read music notation',
         caption: 'Students learning to read music notation'
     },
     {
-        src: 'assets/images/community-page/post-performance.webp',
+        src: 'assets/images/community-page/post-performance-thumb.webp',
         fullSize: 'assets/images/community-page/post-performance.webp',
         alt: 'Post-performance hang with students',
         caption: 'Post-performance hang with students'
     },
     {
-        src: 'assets/images/community-page/practice-logs.webp',
+        src: 'assets/images/community-page/practice-logs-thumb.webp',
         fullSize: 'assets/images/community-page/practice-logs.webp',
         alt: 'Students showing off their practice logs',
         caption: 'Students showing off their practice logs'
     },
     {
-        src: 'assets/images/community-page/recital-prep.webp',
+        src: 'assets/images/community-page/recital-prep-thumb.webp',
         fullSize: 'assets/images/community-page/recital-prep.webp',
         alt: 'Mental prep before our students first recital',
         caption: 'Mental prep before our students\' first recital'
@@ -46,7 +46,7 @@ function renderGallery() {
     galleryContainer.innerHTML = galleryImages.map(image => `
         <div class="flex flex-col">
             <div class="overflow-hidden rounded-lg cursor-pointer hover:opacity-90 transition-opacity aspect-square" onclick="openLightbox('${image.fullSize}')">
-                <img src="${image.src}" alt="${image.alt}" class="w-full h-full object-cover">
+                <img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async" class="w-full h-full object-cover">
             </div>
             <p class="text-sm text-gray-600 mt-2 px-1">${image.caption}</p>
         </div>
