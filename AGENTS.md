@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Static website for the Astrodon Quartet, a professional string quartet in Baltimore, MD. The site showcases concerts, musician bios, community outreach work, and contact info.
+Static website for the Astrodon Quartet, a professional string quartet in residence at the University of Colorado Boulder (founded in Baltimore, MD). The site showcases concerts, musician bios, community outreach work, and contact info.
 
 **Production URL**: https://www.astrodonquartet.com  
 **Deployed on**: Cloudflare Pages (www + extensionless canonical URLs)  
