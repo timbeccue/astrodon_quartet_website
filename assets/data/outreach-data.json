@@ -94,6 +94,20 @@
       "date": "2025-10-09",
       "location": "Towson, MD",
       "type": "Retirement Community"
+    },
+    {
+      "name": "Redfish Educational Tour",
+      "date": "2027-02-08",
+      "location": "Southern Oregon Coast",
+      "type": "Educational Tour",
+      "note": "February 8–9"
+    },
+    {
+      "name": "Craig Concert Series - Friends of Denver Chamber Music",
+      "date": "2026-09-29",
+      "time": "4:15 PM",
+      "location": "Craig Hospital, Denver, CO",
+      "type": "Hospital"
     }
   ]
 }

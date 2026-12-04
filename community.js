@@ -106,6 +106,7 @@ function createEventCard(event) {
                 </div>
                 ${typeHTML}
             </div>
+            ${event.note ? `<div class="mt-2 text-sm text-gray-500 italic">${event.note}</div>` : ''}
         </div>
     `;
 }

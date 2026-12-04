@@ -323,13 +323,16 @@
       "info": "https://cupresents.org/show-details/graduate-string-quartet-recital-in-residence-astrodon-quartet-fall-recital",
       "program": [
         {
-          "composer": "Joseph Haydn"
+          "composer": "Joseph Haydn",
+          "work": "String Quartet in B minor, Op. 33, No. 1"
         },
         {
-          "composer": "Béla Bartók"
+          "composer": "Béla Bartók",
+          "work": "String Quartet No. 4, Sz. 91"
         },
         {
-          "composer": "Ludwig van Beethoven"
+          "composer": "Ludwig van Beethoven",
+          "work": "String Quartet in C major, Op. 59, No. 3"
         }
       ]
     },
@@ -348,6 +351,20 @@
         }
       ],
       "note": "Astrodon Quartet joins CU Boulder faculty and guests for Strum"
+    },
+    {
+      "name": "Robert Mann Institute Recital",
+      "date": "2027-01-10",
+      "time": "12:00 PM",
+      "location": "Manhattan School of Music, New York, NY",
+      "google-maps": "https://www.google.com/maps/search/?api=1&query=Manhattan+School+of+Music%2C+130+Claremont+Ave%2C+New+York%2C+NY+10027"
+    },
+    {
+      "name": "Redfish Chamber Music Concert, Oregon Coast",
+      "date": "2027-02-07",
+      "time": "3:00 PM",
+      "location": "Persephone Cafe & Bakery, 91152 Cape Arago Hwy, Coos Bay, OR",
+      "google-maps": "https://www.google.com/maps/search/?api=1&query=Persephone+Cafe+%26+Bakery%2C+91152+Cape+Arago+Hwy%2C+Coos+Bay%2C+OR+97420"
     },
     {
       "name": "CU Boulder SoundWorks",
@@ -379,6 +396,32 @@
         {
           "composer": "Johannes Brahms",
           "work": "String Quartet No. 3 in B-flat major, Op. 67"
+        }
+      ]
+    },
+    {
+      "name": "UNLV Chamber Music Series",
+      "date": "2027-03-04",
+      "location": "University of Nevada, Las Vegas, NV",
+      "note": "March 4–5"
+    },
+    {
+      "name": "The Music Room Chamber Players Series",
+      "date": "2027-03-10",
+      "location": "The Music Room, Halifax, NS",
+      "google-maps": "https://www.google.com/maps/search/?api=1&query=The+Music+Room%2C+6181+Lady+Hammond+Rd%2C+Halifax%2C+NS+B3K+2R9",
+      "program": [
+        {
+          "composer": "Joseph Haydn",
+          "work": "String Quartet in B minor, Op. 33, No. 1"
+        },
+        {
+          "composer": "Kevin Lau",
+          "work": "The Train to Improbable Places"
+        },
+        {
+          "composer": "Ludwig van Beethoven",
+          "work": "String Quartet in C major, Op. 59, No. 3"
         }
       ]
     }
