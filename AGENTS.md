@@ -156,11 +156,23 @@ Two stacked photos (`.hero-image`, plain walls on top of graffiti walls) cross-f
 - The hero photos are `<img>` tags with `srcset` pointing at `assets/images/hero/`. To change a photo, export it at 1000, 1600 and 2400px wide; both photos must share the same framing.
 - With `prefers-reduced-motion: reduce`, nothing pins or fades: the page shows the graffiti photo with the title.
 
+### Accent Colours
+
+The site is black on white with a small set of accents.
+
+- **Fixed paints** (`alley-blue`, `alley-orchid`, `alley-lime`, `alley-yellow` in `tailwind.config.js`), sampled from the Graffiti Alley photos. They are used for the **four strings**: the footer opens with four lines, one per player (Dallas lime 2px, Zach blue 2px, Amelia orchid 3px, Tim yellow 4px), and `setupFooterStrings()` in `components.js` makes each one twang when the pointer crosses it (off under `prefers-reduced-motion`). On `about.html` each musician's instrument label carries their string (`.string .string-1` to `.string-4`). The yellow underline on the current nav link is also fixed.
+- **Role colours** (`accent`, `mark`, `note`), which Tailwind reads from the CSS variables `--accent`, `--mark` and `--note` in `assets/css/tailwind-input.css`. Use these classes, not the fixed paints, for page content.
+  - `accent` means "you can act on this": link and button hover, focus rings, month labels and icons on concert cards. It must stay dark enough for text on white.
+  - `mark` means "you are here": the active tab, the "Next Concert" tag, text selection, the ticketed badge.
+  - `note` is the quiet third colour (free-admission badge).
+- **Per-page themes**: the defaults are the alley blue, yellow and lime. A page can take its role colours from its own photo by putting a theme class on `<main>` (not `<body>`, so the nav and footer keep the alley paints). `concerts.html` uses `.theme-hall`: the wood of the recital hall photo pushed to the saturation of the alley paints (an orange `accent` and a warmed yellow `mark`; `note` stays lime). If that photo changes, re-sample and update `.theme-hall`.
+- `.nav-link`, `.string`, `.footer-strings` and `.tab-button` styles live in `assets/css/tailwind-input.css`.
+
 ### Responsive Images
 
 Photos are served as resized WebP variants named `<name>-<width>.webp`, stored beside the full-size original and listed in the `<img>`'s `srcset` with a `sizes` hint. Every `<img>` carries `width`/`height` (the largest variant's dimensions) so the page doesn't shift as it loads. The first photo on a page gets `fetchpriority="high"`; everything below it gets `loading="lazy" decoding="async"`.
 
-- Widths in use: 800/1600/2400 for full-width photos, 600/1200 for half-width portraits on the media page, and 400/800/1000 for profile photos.
+- Widths in use: 800/1600/2400 for full-width photos, 600/1200 for half-width portraits on the media page, 400/800/1000 for profile photos, and a single 900 for the concerts banner (whose original is only 1807px wide).
 - The lightboxes on `media.html` and `community.html` open the full-size original, so keep it.
 - Community gallery tiles use `<name>-thumb.webp` (shorter side 800px) in the `src` field of `galleryImages` in `community.js`; `fullSize` stays the original.
 - To add or replace a photo, regenerate its variants with ImageMagick, e.g. `magick photo.webp -strip -resize 1600x -quality 80 -define webp:method=6 photo-1600.webp` (thumbs: `-resize '800x800^'`), and update `width`/`height` if the aspect ratio changed.

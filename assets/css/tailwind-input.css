@@ -3,6 +3,21 @@
 @tailwind utilities;
 
 @layer base {
+  /* Role colours (see tailwind.config.js). Default: the Graffiti Alley paints. */
+  :root {
+    --accent: 35 88 196;   /* alley blue */
+    --mark: 243 213 42;    /* alley yellow */
+    --note: 185 213 58;    /* alley lime */
+  }
+
+  /* Concerts page: the wood of the recital hall photo at the top of the page, pushed to
+     the saturation of the alley paints so it still reads as the same family.
+     Set on <main>, so the nav and footer keep the alley paints. */
+  .theme-hall {
+    --accent: 194 80 10;   /* the hall's wood as a paint orange */
+    --mark: 244 196 48;    /* alley yellow, warmed toward the lit panels */
+  }
+
   html {
     color-scheme: only light;
     background-color: #fff;
@@ -10,6 +25,114 @@
 
   body {
     background-color: #fff;
+  }
+
+  /* Selected text looks run over with a yellow paint marker */
+  ::selection {
+    background-color: theme('colors.mark');
+    color: theme('colors.gray.900');
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 2px;
+  }
+}
+
+/* Accent system: four paints from the Graffiti Alley photos, one per player.
+   "mark" (yellow by default) means "you are here": active tab, selection, next concert.
+   "accent" (blue by default) means "you can act on this". */
+@layer components {
+  /* Desktop nav: a yellow stroke draws in under the hovered link and stays under the current page */
+  @media (min-width: 768px) {
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -7px;
+      height: 3px;
+      border-radius: 9999px;
+      background-color: theme('colors.alley.yellow');
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* One short "string" per musician: the violins thinnest, the cello thickest.
+     Same colours and gauges as the four strings across the footer. */
+  .string {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 2.25rem;
+    border-radius: 9999px;
+  }
+
+  /* Dallas */
+  .string-1 {
+    height: 2px;
+    background-color: theme('colors.alley.lime');
+  }
+
+  /* Zach */
+  .string-2 {
+    height: 2px;
+    background-color: theme('colors.alley.blue');
+  }
+
+  /* Amelia */
+  .string-3 {
+    height: 3px;
+    background-color: theme('colors.alley.orchid');
+  }
+
+  /* Tim */
+
+  .string-4 {
+    height: 4px;
+    background-color: theme('colors.alley.yellow');
+  }
+
+  /* Four strings across the top of the footer; components.js makes them pluckable */
+  .footer-strings {
+    display: block;
+    width: 100%;
+    height: 40px;
+    overflow: visible;
+  }
+
+  .footer-strings path {
+    fill: none;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Tabs on the concerts and community pages */
+  .tab-button {
+    color: theme('colors.gray.500');
+    border-color: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .tab-button:hover {
+    color: theme('colors.gray.700');
+  }
+
+  .tab-button.active {
+    color: theme('colors.gray.900');
+    border-color: theme('colors.mark');
   }
 }
 
@@ -23,7 +146,7 @@
 
   @keyframes signup-highlight {
     50% {
-      outline-color: #6b7280;
+      outline-color: theme('colors.accent');
     }
   }
 }

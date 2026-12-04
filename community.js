@@ -90,7 +90,7 @@ function displayEvents(containerId, events) {
 function createEventCard(event) {
     const formattedDate = formatDate(event.date);
     const typeHTML = event.type ? `<div class="flex items-center gap-2 text-gray-600">
-                    <i data-lucide="users" class="w-4 h-4 text-gray-500"></i>
+                    <i data-lucide="users" class="w-4 h-4 text-accent"></i>
                     <span>${event.type}</span>
                 </div>` : '';
 
@@ -101,7 +101,7 @@ function createEventCard(event) {
             <h3 class="text-lg font-semibold text-gray-800 mb-2">${event.name}</h3>
             <div class="flex flex-col gap-1.5 text-sm">
                 <div class="flex items-center gap-2 text-gray-600">
-                    <i data-lucide="map-pin" class="w-4 h-4 text-gray-500"></i>
+                    <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
                     <span>${event.location}</span>
                 </div>
                 ${typeHTML}

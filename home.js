@@ -4,8 +4,7 @@
     // ---- Icons (inline copies of the Lucide icons this page uses) ----
 
     const ICON_PATHS = {
-        'calendar': '<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>',
-        'clock': '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+        'music': '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
         'map-pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
         'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
     };
@@ -115,42 +114,83 @@
 
     // ---- Featured upcoming concert ----
 
-    function renderConcert(concert) {
-        // Location links to Google Maps when a link is provided
-        const locationHTML = concert['google-maps']
-            ? `<a href="${concert['google-maps']}" class="text-gray-700 hover:text-gray-900 underline" target="_blank" rel="noopener">${concert.location}</a>`
-            : `<span class="text-gray-700">${concert.location}</span>`;
+    const ALL_CONCERTS_LINK = 'inline-flex items-center justify-center px-6 py-3 border border-gray-300 text-gray-900 font-semibold rounded-lg hover:border-accent hover:text-accent transition-colors no-underline';
 
-        const timeHTML = concert.time
-            ? `<span class="text-gray-400">•</span>${icon('clock', 'w-5 h-5 text-gray-500')}<span class="text-gray-700">${concert.time}</span>`
+    // Same anatomy as a card on the concerts page (date block, city label, name,
+    // time and place), set larger and without the box
+    function renderConcert(concert, isNext) {
+        const [year, month, day] = concert.date.split('-').map(Number);
+        const date = new Date(year, month - 1, day);
+        const monthLabel = date.toLocaleDateString('en-US', { month: 'short' });
+        const weekdayLabel = date.toLocaleDateString('en-US', { weekday: 'short' });
+        const yearHTML = year !== new Date().getFullYear()
+            ? `<div class="text-xs md:text-sm font-semibold text-gray-500 mt-0.5">${year}</div>`
+            : '';
+
+        // A place name links to Google Maps when a link is provided
+        const mapLink = text => concert['google-maps']
+            ? `<a href="${concert['google-maps']}" class="underline underline-offset-4 decoration-gray-300 hover:text-accent hover:decoration-accent transition-colors" target="_blank" rel="noopener">${text}</a>`
+            : `<span>${text}</span>`;
+
+        // When the location is nothing but the city, the city label carries the map link
+        const locationIsCity = concert.city && concert.location === concert.city;
+        const cityHTML = concert.city
+            ? `<span class="inline-flex items-center gap-1 text-xs md:text-sm font-bold tracking-wider uppercase text-gray-900">
+                    ${icon('map-pin', 'w-3.5 h-3.5 flex-shrink-0 text-accent')}
+                    ${locationIsCity ? mapLink(concert.city) : concert.city}
+                </span>`
+            : '';
+        const timeAndPlaceHTML = [concert.time, locationIsCity ? '' : mapLink(concert.location)].filter(Boolean)
+            .join(' <span class="text-gray-400 mx-1" aria-hidden="true">·</span> ');
+
+        // Composers on the program, each named once
+        const composers = [...new Set((concert.program || []).map(item => item.composer))];
+        const programHTML = composers.length
+            ? `<p class="flex items-start gap-2 mt-3 text-sm md:text-base text-gray-600">
+                    ${icon('music', 'w-4 h-4 flex-shrink-0 mt-1 text-gray-500')}
+                    <span>${composers.join(', ')}</span>
+                </p>`
             : '';
 
         // Partnership credit with optional logo
         const partnerHTML = concert.partner
-            ? `<div class="flex items-center gap-2 mt-2">
+            ? `<div class="flex items-center gap-2 mt-3">
                     ${concert.partner.logo ? `<img src="${concert.partner.logo}" alt="" class="w-12 h-12 object-contain flex-shrink-0">` : ''}
                     <span class="text-sm md:text-base text-gray-500 italic">${concert.partner.text}</span>
                 </div>`
             : '';
 
         const infoHTML = concert.info
-            ? `<a href="${concert.info}" class="inline-flex items-center gap-1 mt-3 text-sm text-blue-600 hover:text-blue-800 hover:underline transition-colors" target="_blank" rel="noopener">More Info ${icon('external-link', 'w-3 h-3')}</a>`
+            ? `<a href="${concert.info}" class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-900 border border-gray-900 text-white font-semibold rounded-lg hover:bg-accent hover:border-accent transition-colors no-underline" target="_blank" rel="noopener" aria-label="Event details for ${concert.name.replace(/"/g, '&quot;')} (opens in a new tab)">Event details ${icon('external-link', 'w-4 h-4')}</a>`
             : '';
 
         return `
-            <h3 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-4">${concert.name}</h3>
-            <div class="flex flex-col gap-2 text-base md:text-lg">
-                <div class="flex items-center gap-2">
-                    ${icon('calendar', 'w-5 h-5 text-gray-500')}
-                    <span class="text-gray-700">${formatDate(concert.date)}</span>
-                    ${timeHTML}
+            <div class="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+                <div class="flex items-start gap-5 md:gap-8 min-w-0 flex-1">
+                    <div class="flex-shrink-0 pr-5 md:pr-8 border-r border-gray-200 text-center">
+                        <span class="sr-only">${formatDate(concert.date)}</span>
+                        <div aria-hidden="true">
+                            <div class="text-sm md:text-base font-bold tracking-widest uppercase text-accent">${monthLabel}</div>
+                            <div class="text-6xl md:text-7xl font-bold text-gray-900 leading-none my-1">${day}</div>
+                            <div class="text-xs md:text-sm font-semibold tracking-wider uppercase text-gray-500">${weekdayLabel}</div>
+                            ${yearHTML}
+                        </div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2">
+                            <h2 class="text-xs font-bold tracking-widest uppercase text-gray-900 bg-mark px-1.5 py-0.5 rounded-sm">${isNext ? 'Next concert' : 'Upcoming concert'}</h2>
+                            ${cityHTML}
+                        </div>
+                        <h3 class="text-2xl md:text-4xl font-bold text-gray-900">${concert.name}</h3>
+                        ${timeAndPlaceHTML ? `<p class="text-base md:text-lg text-gray-600 mt-2">${timeAndPlaceHTML}</p>` : ''}
+                        ${programHTML}
+                        ${partnerHTML}
+                    </div>
                 </div>
-                <div class="flex items-center gap-2">
-                    ${icon('map-pin', 'w-5 h-5 text-gray-500')}
-                    ${locationHTML}
+                <div class="flex flex-col sm:flex-row md:flex-col gap-3 flex-shrink-0">
+                    ${infoHTML}
+                    <a href="/concerts" class="${ALL_CONCERTS_LINK}">See all concerts</a>
                 </div>
-                ${partnerHTML}
-                ${infoHTML}
             </div>
         `;
     }
@@ -167,8 +207,11 @@
             const homepageConcert = upcoming.find(concert => concert.featured) || upcoming[0];
 
             document.getElementById('next-concert').innerHTML = homepageConcert
-                ? renderConcert(homepageConcert)
-                : '<p class="text-xl text-gray-500 italic">No upcoming concerts scheduled at this time.</p>';
+                ? renderConcert(homepageConcert, homepageConcert === upcoming[0])
+                : `<div class="flex flex-wrap items-center justify-between gap-6">
+                        <p class="text-xl text-gray-600">No concerts on the calendar right now. New dates are added as they are confirmed.</p>
+                        <a href="/concerts" class="${ALL_CONCERTS_LINK}">See past concerts</a>
+                    </div>`;
         })
         .catch(error => {
             console.error('Error loading concert data:', error);

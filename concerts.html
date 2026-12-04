@@ -39,11 +39,11 @@
     <script src="components/components.js"></script>
 </head>
 <body class="font-sans text-gray-800">
-    <main class="max-w-7xl mx-auto px-8 py-12 min-h-[calc(100vh-100px)]">
+    <main class="theme-hall max-w-7xl mx-auto px-8 py-12 min-h-[calc(100vh-100px)]">
         <h1 class="sr-only">Astrodon Quartet Concert Schedule</h1>
         <!-- Featured Image -->
-        <div class="mb-8 md:mb-12">
-            <img src="assets/images/media-page/formal-graffiti-1600.webp" srcset="assets/images/media-page/formal-graffiti-800.webp 800w, assets/images/media-page/formal-graffiti-1600.webp 1600w, assets/images/media-page/formal-graffiti-2400.webp 2400w" sizes="(min-width: 1280px) 1216px, calc(100vw - 4rem)" width="2400" height="1600" fetchpriority="high" alt="The four members of the Astrodon Quartet in front of a graffiti-covered wall" class="w-full h-auto aspect-[3/2] object-cover">
+        <div class="-mx-8 -mt-12 mb-8 md:mx-0 md:mt-0 md:mb-12">
+            <img src="assets/images/concerts-page/stage-performance.webp" srcset="assets/images/concerts-page/stage-performance-900.webp 900w, assets/images/concerts-page/stage-performance.webp 1807w" sizes="(min-width: 1280px) 1216px, (min-width: 768px) calc(100vw - 4rem), 100vw" width="1807" height="1003" fetchpriority="high" alt="The Astrodon Quartet performing on stage in a wood-paneled recital hall" class="w-full h-auto aspect-[16/9] object-cover">
         </div>
 
         <!-- Testimonials Section -->
@@ -63,18 +63,18 @@
         <div class="mb-8">
             <div class="flex border-b-2 border-gray-200">
                 <button
-                    class="tab-button px-6 py-3 text-lg font-semibold transition-colors border-b-2 -mb-0.5 active"
+                    class="tab-button px-6 py-3 text-lg font-semibold transition-colors border-b-[3px] -mb-0.5 active"
                     data-tab="upcoming"
                     id="upcoming-tab"
                 >
-                    Upcoming Concerts
+                    Upcoming
                 </button>
                 <button
-                    class="tab-button px-6 py-3 text-lg font-semibold transition-colors border-b-2 -mb-0.5"
+                    class="tab-button px-6 py-3 text-lg font-semibold transition-colors border-b-[3px] -mb-0.5"
                     data-tab="past"
                     id="past-tab"
                 >
-                    Past Concerts
+                    Past
                 </button>
             </div>
         </div>
@@ -105,24 +105,6 @@
         }
         .quote-slide.active {
             pointer-events: auto;
-        }
-
-        /* Tab styling */
-        .tab-button {
-            color: #6b7280;
-            border-color: transparent;
-            cursor: pointer;
-            touch-action: manipulation;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .tab-button:hover {
-            color: #374151;
-        }
-
-        .tab-button.active {
-            color: #111827;
-            border-color: #111827;
         }
 
         .tab-panel {

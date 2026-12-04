@@ -161,9 +161,9 @@ function formatMonthYear(dateString) {
 
 // Admission badge styles, keyed by the optional "admission" field in concerts-data.json
 const ADMISSION_BADGES = {
-    free: { label: 'Free admission', classes: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-    tickets: { label: 'Ticketed', classes: 'bg-amber-50 text-amber-700 border-amber-200' },
-    rsvp: { label: 'RSVP required', classes: 'bg-blue-50 text-blue-700 border-blue-200' }
+    free: { label: 'Free admission', classes: 'bg-note/20 text-gray-800 border-note' },
+    tickets: { label: 'Ticketed', classes: 'bg-mark/20 text-gray-800 border-mark' },
+    rsvp: { label: 'RSVP required', classes: 'bg-accent/10 text-accent border-accent/30' }
 };
 
 // Assumed concert length for calendar events
@@ -279,7 +279,7 @@ function createDateBlockHTML(dateString, { featured, showYear }) {
     return `<div class="flex-shrink-0 w-10 md:w-16 pr-2.5 md:pr-4 box-content border-r border-gray-200 text-center">
                 <span class="sr-only">${formatDate(dateString)}</span>
                 <div aria-hidden="true">
-                    <div class="text-xs font-bold tracking-widest uppercase text-gray-500">${monthLabel}</div>
+                    <div class="text-xs font-bold tracking-widest uppercase text-accent">${monthLabel}</div>
                     <div class="${featured ? 'text-4xl md:text-5xl' : 'text-3xl md:text-4xl'} font-bold text-gray-900 leading-tight">${day}</div>
                     <div class="text-xs font-semibold tracking-wider uppercase text-gray-500">${weekdayLabel}</div>
                     ${yearHTML}
@@ -294,7 +294,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
 
     // Hyperlink a place name if a Google Maps link exists
     const mapLink = text => concert['google-maps']
-        ? `<a href="${concert['google-maps']}" class="relative z-10 underline hover:text-gray-900" target="_blank" rel="noopener">${text}</a>`
+        ? `<a href="${concert['google-maps']}" class="relative z-10 underline underline-offset-2 decoration-gray-300 hover:text-accent hover:decoration-accent transition-colors" target="_blank" rel="noopener">${text}</a>`
         : `<span>${text}</span>`;
 
     // City label ("Boulder, CO") leads the card so the place is scannable.
@@ -303,7 +303,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
     const locationIsCity = concert.city && concert.location === concert.city;
     const cityHTML = concert.city
         ? `<span class="inline-flex items-center gap-1 text-xs md:text-sm font-bold tracking-wider uppercase text-gray-900">
-                <i data-lucide="map-pin" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 flex-shrink-0 text-accent"></i>
                 ${locationIsCity ? mapLink(concert.city) : concert.city}
             </span>`
         : '';
@@ -315,7 +315,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
     // stretches over the card (the nearest positioned ancestor) so the whole
     // card is clickable; other controls sit above it with relative z-10.
     const detailsStyle = isUpcoming
-        ? 'bg-gray-900 text-white border-gray-900 group-hover:bg-gray-700 group-hover:border-gray-700'
+        ? 'bg-gray-900 text-white border-gray-900 group-hover:bg-accent group-hover:border-accent'
         : 'bg-white text-gray-700 border-gray-300 group-hover:bg-gray-50';
     const infoButtonHTML = concert.info
         ? `<a href="${concert.info}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md border transition-colors after:absolute after:inset-0 after:rounded-lg ${detailsStyle}" target="_blank" rel="noopener" aria-label="Event details for ${concert.name.replace(/"/g, '&quot;')} (opens in a new tab)">Event details <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
@@ -353,7 +353,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
         ? `transition-all hover:shadow-md ${featured ? '' : 'hover:border-gray-400'}`
         : '';
     const nextConcertHTML = featured
-        ? '<span class="text-xs font-bold tracking-widest uppercase text-gray-500">Next Concert</span>'
+        ? '<span class="text-xs font-bold tracking-widest uppercase text-gray-900 bg-mark px-1.5 py-0.5 rounded-sm">Next Concert</span>'
         : '';
     const eyebrowHTML = nextConcertHTML || cityHTML
         ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mb-1">${nextConcertHTML}${cityHTML}</div>`

@@ -74,23 +74,23 @@
 <body class="font-sans text-gray-800">
     <main class="min-h-[calc(100vh-100px)]">
         <h1 class="sr-only">About the Astrodon Quartet</h1>
-        <!-- About Section with Large Photo and Bio -->
-        <div id="about" class="max-w-7xl mx-auto px-8 py-12 lg:py-16">
-            <div class="flex flex-col lg:flex-row-reversee items-stretch gap-8">
-
-                <!-- Large Photo Container - Full width on mobile, partial on desktop -->
-                <div class="w-full lg:w-1/1 flex-shrink-0">
-                <img
-                    src="assets/images/happy-walking-1600.webp" srcset="assets/images/happy-walking-800.webp 800w, assets/images/happy-walking-1600.webp 1600w, assets/images/happy-walking-2400.webp 2400w" sizes="(min-width: 1280px) 1216px, calc(100vw - 4rem)" width="2400" height="3600" fetchpriority="high"
-                    alt="The four members of the Astrodon Quartet laughing as they walk through a graffiti-covered alley"
-                    class="w-full h-full object-cover"
-                >
+        <!-- About: on desktop the photo fills the left half of the window and stays pinned
+             under the navbar while the bio scrolls beside it; on smaller screens it sits
+             edge to edge above the bio -->
+        <div id="about" class="lg:grid lg:grid-cols-2">
+            <div class="lg:sticky lg:top-[65px] lg:self-start lg:h-[calc(100vh-65px)] lg:h-[calc(100svh-65px)]">
+                <img src="assets/images/happy-walking-1600.webp" srcset="assets/images/happy-walking-800.webp 800w, assets/images/happy-walking-1600.webp 1600w, assets/images/happy-walking-2400.webp 2400w" sizes="(min-width: 1024px) 50vw, 100vw" width="2400" height="3600" fetchpriority="high" alt="The four members of the Astrodon Quartet laughing as they walk through a graffiti-covered alley" class="w-full aspect-[2/3] max-h-[85svh] object-cover object-[center_70%] lg:aspect-auto lg:max-h-none lg:h-full">
             </div>
 
-                <!-- Bio Content -->
-                <div class="flex-1">
-                    <!-- <h1 class="text-4xl md:text-5xl font-semibold text-gray-900 mb-6">Who we are</h1> -->
-                <div class="space-y-6">
+            <div class="px-8 py-12 lg:px-14 lg:py-20 xl:pl-20 xl:pr-16">
+                <div class="max-w-xl space-y-6">
+                    <!-- The four players' strings together (each musician below carries one) -->
+                    <div class="flex flex-col gap-1.5 pb-4" aria-hidden="true">
+                        <span class="string string-1"></span>
+                        <span class="string string-2"></span>
+                        <span class="string string-3"></span>
+                        <span class="string string-4"></span>
+                    </div>
                     <p class="text-lg text-gray-600 leading-relaxed">
                         The Astrodon Quartet brings together four exceptional musicians dedicated to the art of the string quartet. Unified by their devotion to their craft and their commitment to community service, they strive to bring the highest quality of musical performance and education to communities of every socioeconomic status.
                     </p>
@@ -101,58 +101,58 @@
                         In performance, the group has been described as “captivating,” “moving,” and “unbelievably beautiful.” Their emotional depth, spontaneity, and gift for audience engagement has created meaningful experiences for audiences of many walks of life across Baltimore and Washington D.C.  They believe that music is not only about performing and telling a story, but also about bringing people together. This idea guides their work as both performers and educators.
                     </p>
                     <p class="text-lg text-gray-600 leading-relaxed">
-                        The Astrodon Quartet is thrilled to be the recipient of the Takács Graduate Quartet Residency, generously funded by the Dorothy Richard Starling Foundation. The quartet is currently in residence at the University of Colorado Boulder, where they perform recitals, participate in masterclasses, and study extensively with the renowned Takács Quartet.  </p>
+                        The Astrodon Quartet is thrilled to be the recipient of the Takács Graduate Quartet Residency, generously funded by the Dorothy Richard Starling Foundation. The quartet is currently in residence at the University of Colorado Boulder, where they perform recitals, participate in masterclasses, and study extensively with the renowned Takács Quartet.
+                    </p>
                     <p class="text-lg text-gray-600 leading-relaxed">
-                        In their first year together, the Astrodon Quartet served as the resident quartet in the Mount Vernon Virtuosi String Quartet Fellowship. Their first year was marked by performances in venues including shelters, schools, salons, libraries, traditional concert halls, and hospitals throughout Baltimore, Washington, D.C., Miami, and Nova Scotia. Through their fellowship with Mount Vernon Virtuosi, they also taught beginner strings classes at two schools, KIPP Baltimore and The Green School of Baltimore, where they partnered with Hungry for Music to provide provided free instruments to their students.
+                        In their first year together, the Astrodon Quartet served as the resident quartet in the Mount Vernon Virtuosi String Quartet Fellowship. Their first year was marked by performances in venues including shelters, schools, salons, libraries, traditional concert halls, and hospitals throughout Baltimore, Washington, D.C., Miami, and Nova Scotia. Through their fellowship with Mount Vernon Virtuosi, they also taught beginner strings classes at two schools, KIPP Baltimore and The Green School of Baltimore, where they partnered with Hungry for Music to provide free instruments to their students.
                     </p>
                     <p class="text-lg text-gray-600 leading-relaxed">
                         In 2026, the quartet participated in the Calidore String Quartet Seminar as well as the Lunenburg Academy of Music Performance String Quartet Academy, where they worked closely with distinguished artists and mentors. Their coaches have included Michael Kannen, Maria Lambros, Paul Katz, and members of the Calidore, Verona, Cavani, and Takács Quartets.
                     </p>
-                    </div>
                 </div>
             </div>
         </div>
 
         <!-- Individual Bios Section -->
-        <div id="musicians" class="max-w-7xl mx-auto px-8 py-16">
+        <div id="musicians" class="max-w-7xl mx-auto px-8 pt-8 pb-16 lg:pt-32">
             <!-- <h2 class="text-3xl md:text-4xl font-semibold text-gray-900 mb-12 text-center">Meet the Musicians</h2> -->
 
             <div class="space-y-32">
                 <!-- Member 1 -->
                 <div id="dallas" class="flex flex-col lg:flex-row gap-8">
-                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-80">
-                        <img src="assets/images/dallas-profile-800.webp" srcset="assets/images/dallas-profile-400.webp 400w, assets/images/dallas-profile-800.webp 800w, assets/images/dallas-profile-1000.webp 1000w" sizes="(min-width: 1024px) 320px, calc(100vw - 4rem)" width="1000" height="1500" loading="lazy" decoding="async" alt="Dallas Noble - Violin" class="w-full h-full object-cover">
+                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-96">
+                        <img src="assets/images/dallas-profile-800.webp" srcset="assets/images/dallas-profile-400.webp 400w, assets/images/dallas-profile-800.webp 800w, assets/images/dallas-profile-1000.webp 1000w" sizes="(min-width: 1024px) 384px, calc(100vw - 4rem)" width="1000" height="1500" loading="lazy" decoding="async" alt="Dallas Noble - Violin" class="w-full h-full object-cover">
                     </div>
-                    <div class="flex-1">
+                    <div class="flex-1 max-w-2xl">
                         <h3 class="text-2xl font-semibold text-gray-900 mb-2">Dallas Noble</h3>
-                        <p class="text-sm text-gray-500 mb-4 italic">Violin</p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="flex items-center gap-3 text-sm text-gray-500 mb-4 italic"><span class="string string-1" aria-hidden="true"></span>Violin</p>
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Hailing from Hopewell, New Jersey, Dallas Noble is one of the violinists in the Astrodon Quartet, Mount Vernon
                             Virtuosi’s fellowship string quartet for the 2025-26 season. This is Dallas’s first year with MVV, and they are so
                             excited to be working alongside their colleagues to provide free concerts and music education to the Baltimore
                             community.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Dallas is a graduate of the Colburn Conservatory, where they studied with Robert Lipsett, and the University of
                             Delaware, where they studied with Jeffrey Myers and the Calidore String Quartet. They were a member of UD's Graduate
                             String Quartet-in-Residence program from 2023-25, during which time their ensemble (Trellis String Quartet) was a
                             prizewinner at the Saint Paul String Quartet Competition and performed with the Verona Quartet in one of ENCORE Chamber
                             Music Festival's mainstage concerts.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Dallas's primary passion, alongside chamber music, has always been connecting with the people around them. During their
                             time in Los Angeles, they began serving the Skid Row community with two organizations (Urban Voices Project and Street
                             Symphony) that fundamentally changed their life and relationship with music, and since then, their aspiration has been
                             to use music for the healing, empowerment, and liberation of all people.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             When they're not being a huge nerd about string quartet music and spamming the Astrodon group chat, Dallas enjoys
                             teaching, writing, making playlists, trying new recipes (most of which are desserts), going on runs, exploring new
                             places, looking up hikes to go on and only going on 25% of them, desperately trying to keep tomato plants alive, working
                             on their spreadsheet of community organizations in the U.S. and Canada, cooking with Baltimore Food not Bombs, and
                             trying to befriend the crows that live in their backyard.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Dallas’s favorite places in Baltimore so far are Wyman Park, the Music House (obvs), the community garden on Maryland
                             Ave, and St. Luke’s Church on the Avenue.
                         </p>
@@ -161,32 +161,32 @@
 
                 <!-- Member 2 -->
                 <div id="zach" class="flex flex-col lg:flex-row-reverse gap-8">
-                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-80">
-                        <img src="assets/images/zach-profile-800.webp" srcset="assets/images/zach-profile-400.webp 400w, assets/images/zach-profile-800.webp 800w, assets/images/zach-profile-1000.webp 1000w" sizes="(min-width: 1024px) 320px, calc(100vw - 4rem)" width="1000" height="1499" loading="lazy" decoding="async" alt="Zach Levin - Violin" class="w-full h-full object-cover">
+                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-96">
+                        <img src="assets/images/zach-profile-800.webp" srcset="assets/images/zach-profile-400.webp 400w, assets/images/zach-profile-800.webp 800w, assets/images/zach-profile-1000.webp 1000w" sizes="(min-width: 1024px) 384px, calc(100vw - 4rem)" width="1000" height="1499" loading="lazy" decoding="async" alt="Zach Levin - Violin" class="w-full h-full object-cover">
                     </div>
-                    <div class="flex-1 text-left">
+                    <div class="flex-1 max-w-2xl text-left">
                         <h3 class="text-2xl font-semibold text-gray-900 mb-2">Zach Levin</h3>
-                        <p class="text-sm text-gray-500 mb-4 italic">Violin</p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="flex items-center gap-3 text-sm text-gray-500 mb-4 italic"><span class="string string-2" aria-hidden="true"></span>Violin</p>
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Zach Levin is a violinist in the Astrodon Quartet, Mount Vernon Virtuosi’s fellowship string quartet for the 2025-26
                             season. He is extremely excited for this opportunity, as this fellowship places established musicians in under-served
                             areas of Baltimore to provide free music lessons and performances throughout the community, at venues such as schools
                             and hospitals, in addition to traditional concert appearances.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Zach completed his Master's Degree at the University of Delaware, where he studied with Jeremy Berry and the Calidore
                             String Quartet. He was a member of UD's Graduate String Quartet-in-Residence program from 2023-25 with his ensemble
                             Trellis String Quartet. Zach completed his Bachelor's Degree at Dalhousie University in Halifax, Canada, where he
                             studied with Philippe Djokic, Leo Perez, and Mark Lee.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Zach has performed regularly with Symphony Nova Scotia, as well as in NYO Canada's "Frenergy" collaboration tour (2019)
                             with the European Union Youth Orchestra. In 2023, Zach performed and mentored as a "Rising Star" in Vancouver Academy of
                             Music's Sea to Sky Chamber Festival. Throughout his undergraduate program, Zach performed multiple times as a soloist
                             with Dalhousie's Symphony Orchestra, on both viola and violin. He also developed a love for theatre while at Dalhousie,
                             composing music for two musicals.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Originally from Vancouver, Canada, Zach began his violin pursuit with Nicki Stieda, and the Vancouver Academy of Music;
                             he later studied with Andrew Dawes (of the Orford String Quartet). A major part of Zach’s passion for chamber music
                             stems from his time with Andy, such as discussing string quartets while helping around on Andy’s sailboat. In his free
@@ -198,26 +198,26 @@
 
                 <!-- Member 3 -->
                 <div id="amelia" class="flex flex-col lg:flex-row gap-8">
-                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-80">
-                        <img src="assets/images/amelia-profile-800.webp" srcset="assets/images/amelia-profile-400.webp 400w, assets/images/amelia-profile-800.webp 800w, assets/images/amelia-profile-1000.webp 1000w" sizes="(min-width: 1024px) 320px, calc(100vw - 4rem)" width="1000" height="1500" loading="lazy" decoding="async" alt="Amelia Eckloff - Viola" class="w-full h-full object-cover">
+                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-96">
+                        <img src="assets/images/amelia-profile-800.webp" srcset="assets/images/amelia-profile-400.webp 400w, assets/images/amelia-profile-800.webp 800w, assets/images/amelia-profile-1000.webp 1000w" sizes="(min-width: 1024px) 384px, calc(100vw - 4rem)" width="1000" height="1500" loading="lazy" decoding="async" alt="Amelia Eckloff - Viola" class="w-full h-full object-cover">
                     </div>
-                    <div class="flex-1">
+                    <div class="flex-1 max-w-2xl">
                         <h3 class="text-2xl font-semibold text-gray-900 mb-2">Amelia Eckloff</h3>
-                        <p class="text-sm text-gray-500 mb-4 italic">Viola</p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="flex items-center gap-3 text-sm text-gray-500 mb-4 italic"><span class="string string-3" aria-hidden="true"></span>Viola</p>
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Amelia Eckloff is the violist in the Astrodon Quartet and is excited to be starting her second year in the Mount Vernon
                             Virtuosi String Quartet Fellowship. Amelia completed her Master’s Degree at the Peabody Institute studying with Victoria
                             Chiang, and her Bachelor’s Degree at the Eastman School of Music studying with Masumi Rostad. Originally from Fairfax,
                             Virginia, Amelia began her studies with Ramon Scavelli.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Her love for chamber music has taken her across the United States—from the East Coast to Aspen, Colorado—and abroad to
                             Seoul, South Korea. Amelia was honored to be part of the inaugural year of the Mount Vernon Virtuosi String Quartet
                             Fellowship in 2024 and is thrilled to continue another season with Zach, Dallas, and Tim. Together, they perform weekly,
                             engage with the Baltimore community, and teach in Baltimore City Schools. Passionate about music education, Amelia also
                             teaches violin and viola to young students in Maryland and Northern Virginia.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Outside of music, Amelia enjoys reading multiple books at a time, early morning hot yoga, and participating in
                             irrationally competitive card games. She has two adorable cats and regularly has to resist the temptation to adopt any
                             more from the streets of Baltimore. Her favorite places in Baltimore include Orient Express and Federal Hill.
@@ -227,34 +227,33 @@
 
                 <!-- Member 4 -->
                 <div id="tim" class="flex flex-col lg:flex-row-reverse gap-8">
-                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-80">
-                        <img src="assets/images/tim-profile-800.webp" srcset="assets/images/tim-profile-400.webp 400w, assets/images/tim-profile-800.webp 800w, assets/images/tim-profile-1000.webp 1000w" sizes="(min-width: 1024px) 320px, calc(100vw - 4rem)" width="1000" height="1556" loading="lazy" decoding="async" alt="Tim Beccue - Cello" class="w-full h-full object-cover">
+                    <div class="overflow-hidden rounded-lg border border-gray-200 flex-shrink-0 w-full lg:w-96">
+                        <img src="assets/images/tim-profile-800.webp" srcset="assets/images/tim-profile-400.webp 400w, assets/images/tim-profile-800.webp 800w, assets/images/tim-profile-1000.webp 1000w" sizes="(min-width: 1024px) 384px, calc(100vw - 4rem)" width="1000" height="1556" loading="lazy" decoding="async" alt="Tim Beccue - Cello" class="w-full h-full object-cover">
                     </div>
-                    <div class="flex-1 text-left">
+                    <div class="flex-1 max-w-2xl text-left">
                         <h3 class="text-2xl font-semibold text-gray-900 mb-2">Tim Beccue</h3>
-                        <p class="text-sm text-gray-500 mb-4 italic">Cello</p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="flex items-center gap-3 text-sm text-gray-500 mb-4 italic"><span class="string string-4" aria-hidden="true"></span>Cello</p>
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Tim Beccue is the cellist in the Astrodon Quartet and is continuing his second year with the Mount Vernon Virtuosi
                             string quartet fellowship. He completed his master’s degree at the Peabody Institute studying under Amit Peled,
                             following tutelage under Ben Hong, Trevor Handy, and Andrew Cook.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Hailing from sunny Santa Barbara, Tim is an alumnus of the Music Academy of the West, and is a founding member of
                             HEXTET, a string sextet which served as the ensemble in residence at Arcadia University. Tim's musical journey has taken
                             him across Europe and Asia, including performances with the Taipei Music Academy Festival and the Changhua Chamber Music
                             Society. As a soloist, he has been featured in concert with the West Coast Symphony and the Westmont Orchestra.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             Tim's passion lies in chamber music and its ability to foster human connection. In 2024, his quartet was selected for
                             the inaugural Mount Vernon Virtuosi string quartet fellowship. This fellowship places established musicians in
                             under-served areas of Baltimore to provide free music lessons and performances throughout the community such as schools
                             and hospitals, in addition to traditional concert appearances. He will continue the MVV fellowship with the Astrodon
                             Quartet through the 2025-26 season.
                         </p>
-                        <p class="text-gray-600 leading-relaxed mb-4">
+                        <p class="text-lg text-gray-600 leading-relaxed mb-4">
                             An enjoyer of big things, Tim couldn’t resist learning the double bass, which he played with his former jazz quartet The
-                            Dumpster Cats. Tim holds a degree in physics and writes software for robotic telescopes at Las Cumbres Observatory. His
-                            favorite place in Baltimore is the volleyball courts at Baltimore Beach.
+                            Dumpster Cats. Tim holds a degree in physics and writes software for robotic telescopes at Las Cumbres Observatory.
                         </p>
                     </div>
                 </div>

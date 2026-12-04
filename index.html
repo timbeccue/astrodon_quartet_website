@@ -96,27 +96,12 @@
                     </div>
                 </div>
 
-                <!-- Upcoming Concert Section -->
-                <div class="w-full bg-gray-50 py-16">
-                    <div class="max-w-6xl mx-auto px-8">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                            <!-- Left Column: Concert Details -->
-                            <div>
-                                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-8">Upcoming Concert:</h2>
-                                <div id="next-concert" class="space-y-4">
-                                    <!-- Concert info is rendered here by home.js -->
-                                </div>
-                            </div>
-
-                            <!-- Right Column: Call to Action -->
-                            <div class="flex items-center justify-center md:justify-end">
-                                <a href="/concerts" class="inline-block px-10 py-4 bg-gray-900 text-white font-semibold text-lg rounded-lg hover:bg-gray-800 transition-colors no-underline shadow-lg">
-                                    View All Concerts
-                                </a>
-                            </div>
-                        </div>
+                <!-- Upcoming Concert Section: home.js replaces the fallback link with the concert -->
+                <section class="w-full bg-white py-12 md:py-16">
+                    <div id="next-concert" class="max-w-6xl mx-auto px-8">
+                        <a href="/concerts" class="inline-block px-6 py-3 border border-gray-300 text-gray-900 font-semibold rounded-lg hover:border-accent hover:text-accent transition-colors no-underline">See all concerts</a>
                     </div>
-                </div>
+                </section>
 
             </div>
         </div>
