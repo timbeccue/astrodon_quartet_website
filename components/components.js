@@ -10,9 +10,11 @@
     // Load navbar
     async function loadNavbar() {
         try {
-            const response = await fetch('/components/navbar.html');
+            const response = await fetch('/components/navbar');
             const html = await response.text();
             document.body.insertAdjacentHTML('afterbegin', html);
+            // Drops the placeholder space in tailwind-input.css now the real navbar is here
+            document.body.classList.add('navbar-loaded');
 
             // Highlight current page
             const currentPage = getCurrentPage();
@@ -35,7 +37,8 @@
             if (mobileMenuButton && mobileMenu) {
                 mobileMenuButton.addEventListener('click', function() {
                     // Toggle menu visibility
-                    mobileMenu.classList.toggle('hidden');
+                    const isOpen = !mobileMenu.classList.toggle('hidden');
+                    mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
 
                     // Toggle icons
                     hamburgerIcon.classList.toggle('hidden');
@@ -53,7 +56,7 @@
     // Load footer
     async function loadFooter() {
         try {
-            const response = await fetch('/components/footer.html');
+            const response = await fetch('/components/footer');
             const html = await response.text();
             document.body.insertAdjacentHTML('beforeend', html);
             setupSignupModal();
