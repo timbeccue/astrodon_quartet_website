@@ -95,6 +95,7 @@ Both use the key `"concerts"` (not `"events"`):
       "date": "YYYY-MM-DD",
       "time": "H:MM AM/PM",        // optional
       "location": "Venue, City, ST",
+      "city": "City, ST",           // optional but expected for concerts: shown as the label on each concert card; the code after the last comma (state/province) drives the region filter. Omit for private venues with no public place
       "google-maps": "https://...", // optional
       "info": "https://...",        // optional
       "note": "Special note",       // optional
@@ -113,7 +114,7 @@ Both use the key `"concerts"` (not `"events"`):
 }
 ```
 
-On the concerts page, each card shows a compact date block (month / day / weekday) beside the concert name. Upcoming events are a flat list with the soonest one rendered as a highlighted "Next Concert" card at the top; past events are grouped under month headings. When a concert has `info`, the whole card opens that link in a new tab through an "Event details" link whose `::after` stretches over the card; other controls in the card sit above it with `relative z-10`. Cards without `info` have no hover effect. Each upcoming concert card also gets an "Add to calendar" button that opens a small dropdown with a Google Calendar link and an .ics data-URI download, generated client-side in `concerts.js` from the date/time/location fields using floating (venue-local) times.
+On the concerts page, each card shows a compact date block (month / day / weekday) beside the concert name. Above the name sits the `city` label with a map-pin icon; when `location` is identical to `city`, the venue line is dropped and the label carries the Google Maps link. The upcoming tab opens with a row of region chips (All, then one per state/province with a count) built from the `city` state/province codes (`renderRegionFilter` in `concerts.js`); clicking one filters the list, and the row is hidden when all upcoming concerts share a region. `getFullLocation(concert)` in `utils.js` appends `city` to `location` for calendar entries and JSON-LD addresses when the venue text doesn't already include it. Upcoming events are a flat list with the soonest one rendered as a highlighted "Next Concert" card at the top (only while no region filter is active); past events are grouped under month headings. When a concert has `info`, the whole card opens that link in a new tab through an "Event details" link whose `::after` stretches over the card; other controls in the card sit above it with `relative z-10`. Cards without `info` have no hover effect. Each upcoming concert card also gets an "Add to calendar" button that opens a small dropdown with a Google Calendar link and an .ics data-URI download, generated client-side in `concerts.js` from the date/time/location fields using floating (venue-local) times.
 
 ### quotes-data.json
 

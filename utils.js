@@ -55,6 +55,20 @@ function parseConcertDateTime(dateString, timeString) {
 }
 
 /**
+ * Venue plus city for calendar entries and structured data. Appends the
+ * concert's "city" when the location text doesn't already include it
+ * (e.g. "Grusin Music Hall, University of Colorado Boulder" + "Boulder, CO").
+ * @param {Object} concert - Concert object with location and optional city
+ * @returns {string} Location string that names the city
+ */
+function getFullLocation(concert) {
+    if (!concert.city || concert.location.includes(concert.city)) {
+        return concert.location;
+    }
+    return `${concert.location}, ${concert.city}`;
+}
+
+/**
  * Inject MusicEvent structured data (JSON-LD) for upcoming concerts so
  * search engines can show them in event listings
  * @param {Array} upcomingConcerts - Array of upcoming concert objects
@@ -95,7 +109,7 @@ function injectConcertSchema(upcomingConcerts) {
             'location': {
                 '@type': 'Place',
                 'name': concert.location,
-                'address': concert.location
+                'address': getFullLocation(concert)
             },
             'performer': performer,
             'organizer': performer

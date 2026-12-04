@@ -4,19 +4,22 @@
       "name": "Historical Preservation Society - Sundays in the Park",
       "date": "2025-09-14",
       "time": "3:00 PM",
-      "location": "Baltimore, MD"
+      "location": "Baltimore, MD",
+      "city": "Baltimore, MD"
     },
     {
       "name": "Bender JCC",
       "date": "2025-09-15",
       "time": "11:00 AM",
-      "location": "Rockville, MD"
+      "location": "Rockville, MD",
+      "city": "Rockville, MD"
     },
     {
       "name": "Mount Vernon Virtuosi - Season Opener",
       "date": "2025-10-02",
       "time": "12:00 PM",
       "location": "Enoch Pratt Free Library, Baltimore, MD",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/ThwSnb4dEQme5H1R8?g_st=ipc"
     },
     {
@@ -24,6 +27,7 @@
       "date": "2025-10-03",
       "time": "7:00 PM",
       "location": "Emmanuel Episcopal Church, Baltimore, MD",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/qven5hKSZEAUzoEu7?g_st=ipc"
     },
     {
@@ -31,6 +35,7 @@
       "date": "2025-10-04",
       "time": "3:00 PM",
       "location": "St. Ann Catholic Church, Washington, DC",
+      "city": "Washington, DC",
       "google-maps": "https://maps.app.goo.gl/nBX97yBbutvFAxff6?g_st=ipc"
     },
     {
@@ -38,6 +43,7 @@
       "date": "2025-10-13",
       "time": "6:00 PM",
       "location": "Baltimore, MD",
+      "city": "Baltimore, MD",
       "note": "Astrodon Quartet with Alex Fiterstein, clarinet"
     },
     {
@@ -45,6 +51,7 @@
       "date": "2025-10-14",
       "time": "7:30 PM",
       "location": "Washington, DC",
+      "city": "Washington, DC",
       "note": "Astrodon Quartet with Alex Fiterstein, clarinet"
     },
     {
@@ -52,6 +59,7 @@
       "date": "2025-10-16",
       "time": "6:00 PM",
       "location": "Enoch Pratt Free Library, Baltimore, MD",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/ThwSnb4dEQme5H1R8?g_st=ipc"
     },
     {
@@ -59,6 +67,7 @@
       "date": "2025-10-18",
       "time": "2:00 PM",
       "location": "Washington, DC",
+      "city": "Washington, DC",
       "google-maps": "https://maps.app.goo.gl/iUUtoYVDx6p4F5DX9?g_st=ipc"
     },
     {
@@ -66,6 +75,7 @@
       "date": "2025-11-10",
       "time": "11:45 AM",
       "location": "Baltimore, MD",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/NKfJ5ifxTd4hDbqG7?g_st=ip"
     },
     {
@@ -73,6 +83,7 @@
       "date": "2025-11-22",
       "time": "7:30 PM",
       "location": "Cockeysville, MD",
+      "city": "Cockeysville, MD",
       "admission": "tickets",
       "note": "Contact us for tickets"
     },
@@ -81,6 +92,7 @@
       "date": "2025-12-05",
       "time": "12:00 PM",
       "location": "Enoch Pratt Free Library, Baltimore, MD",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/ThwSnb4dEQme5H1R8?g_st=ipc"
     },
     {
@@ -88,6 +100,7 @@
       "date": "2025-12-12",
       "time": "12:00 PM",
       "location": "Enoch Pratt Free Library, Baltimore, MD",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/ThwSnb4dEQme5H1R8?g_st=ipc"
     },
     {
@@ -95,6 +108,7 @@
       "date": "2025-12-13",
       "time": "7:00 PM",
       "location": "Emmanuel Episcopal Church, Baltimore, MD",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/qven5hKSZEAUzoEu7?g_st=ipc"
     },
     {
@@ -102,6 +116,7 @@
       "date": "2025-12-14",
       "time": "3:00 PM",
       "location": "St. Ann Catholic Church, Washington, DC",
+      "city": "Washington, DC",
       "google-maps": "https://maps.app.goo.gl/nBX97yBbutvFAxff6?g_st=ipc"
     },
     {
@@ -109,6 +124,7 @@
       "date": "2026-01-11",
       "time": "4:00 PM",
       "location": "Grange Hall, Great Falls, VA",
+      "city": "Great Falls, VA",
       "google-maps": "https://maps.app.goo.gl/9dN42GBfoU3fReke6?g_st=ipc",
       "info": "https://amadeusconcerts.com/concerts-events/calendar/"
     },
@@ -116,13 +132,15 @@
       "name": "Calidore String Quartet Seminar",
       "date": "2026-01-18",
       "time": "7:00 PM",
-      "location": "Gore Recital Hall, University of Delaware"
+      "location": "Gore Recital Hall, University of Delaware",
+      "city": "Newark, DE"
     },
     {
       "name": "Chamber Masterworks of Eastern Europe",
       "date": "2026-01-27",
       "time": "7:00 PM",
       "location": "New World Center - Miami, FL",
+      "city": "Miami, FL",
       "google-maps": "https://maps.app.goo.gl/RN92ZwwitAbzw27C7"
     },
     {
@@ -130,6 +148,7 @@
       "date": "2026-02-07",
       "time": "7:00 PM",
       "location": "Baltimore, MD",
+      "city": "Baltimore, MD",
       "admission": "tickets",
       "note": "Contact us for tickets"
     },
@@ -138,6 +157,7 @@
       "date": "2026-03-21",
       "time": "7:00 PM",
       "location": "Lunenberg Academy of Music Performance",
+      "city": "Lunenburg, NS",
       "google-maps": "https://maps.app.goo.gl/fLJYx9KJCVNHwKrQ6"
     },
     {
@@ -145,6 +165,7 @@
       "date": "2026-04-12",
       "time": "4:00 PM",
       "location": "Gettysburg, PA",
+      "city": "Gettysburg, PA",
       "info": "https://www.musicgettysburg.org/concerts/mt-vernon-virtuosi"
     },
     {
@@ -152,6 +173,7 @@
       "date": "2026-05-03",
       "time": "3:00 PM",
       "location": "Roland Park Place",
+      "city": "Baltimore, MD",
       "google-maps": "https://maps.app.goo.gl/x7ZQQ6L7PRtneeUJ8"
     },
     {
@@ -159,6 +181,7 @@
       "date": "2026-05-09",
       "time": "7:30 PM",
       "location": "Baltimore, MD",
+      "city": "Baltimore, MD",
       "note": "Contact us for event details!"
     },
     {
@@ -166,6 +189,7 @@
       "date": "2026-06-05",
       "time": "7:30 PM",
       "location": "Cockeysville, MD",
+      "city": "Cockeysville, MD",
       "program": [
         {
           "composer": "Wolfgang Amadeus Mozart"
@@ -184,6 +208,7 @@
       "date": "2026-07-23",
       "time": "5:15 PM",
       "location": "Faulkner Gallery, Central Library, Santa Barbara, CA",
+      "city": "Santa Barbara, CA",
       "admission": "free",
       "note": "Free and open to the public — no RSVP required",
       "partner": {
@@ -197,6 +222,7 @@
       "date": "2026-07-24",
       "time": "7:00 PM",
       "location": "Santa Barbara, CA",
+      "city": "Santa Barbara, CA",
       "admission": "rsvp",
       "note": "Contact us if interested in attending"
     },
@@ -204,13 +230,15 @@
       "name": "Covenant Living at the Samarkand",
       "date": "2026-07-25",
       "time": "3:30 PM",
-      "location": "Samarkand Chapel, Santa Barbara, CA"
+      "location": "Samarkand Chapel, Santa Barbara, CA",
+      "city": "Santa Barbara, CA"
     },
     {
       "name": "Redfish Music Festival",
       "date": "2026-07-29",
       "time": "7:00 PM",
       "location": "Trinity Lutheran Church, 1200 Easy Street, Brookings, OR",
+      "city": "Brookings, OR",
       "program": [
         {
           "composer": "Franz Schubert"
@@ -222,6 +250,7 @@
       "date": "2026-07-30",
       "time": "7:00 PM",
       "location": "Curry Public Library, 94341 3rd St, Gold Beach, OR",
+      "city": "Gold Beach, OR",
       "program": [
         {
           "composer": "Wolfgang Amadeus Mozart"
@@ -236,6 +265,7 @@
       "date": "2026-07-31",
       "time": "7:00 PM",
       "location": "First Presbyterian Church, 592 Edison Ave SW, Bandon, OR",
+      "city": "Bandon, OR",
       "program": [
         {
           "composer": "Robert Schumann"
@@ -247,6 +277,7 @@
       "date": "2026-08-01",
       "time": "7:00 PM",
       "location": "First Presbyterian Church, 2238 Pony Creek Rd, North Bend, OR",
+      "city": "North Bend, OR",
       "program": [
         {
           "composer": "Wolfgang Amadeus Mozart"
@@ -262,6 +293,7 @@
       "date": "2026-08-02",
       "time": "7:00 PM",
       "location": "The Cheese Factory, 94179 Allen Boice Dr, Langlois, OR",
+      "city": "Langlois, OR",
       "program": [
         {
           "composer": "Franz Schubert"
@@ -273,6 +305,7 @@
       "date": "2026-09-17",
       "time": "7:00 PM",
       "location": "Private venue",
+      "city": "Boulder, CO",
       "program": [
         {
           "composer": "Joseph Haydn"
@@ -287,6 +320,7 @@
       "date": "2026-11-01",
       "time": "4:30 PM",
       "location": "Private venue",
+      "city": "Boulder, CO",
       "program": [
         {
           "composer": "Joseph Haydn",
@@ -304,6 +338,7 @@
       "time": "7:30 PM",
       "admission": "free",
       "location": "Grusin Music Hall, University of Colorado Boulder",
+      "city": "Boulder, CO",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=Grusin+Music+Hall%2C+1020+18th+St%2C+Boulder%2C+CO+80302",
       "info": "https://cupresents.org/show-details/cu-boulder-soundworks-third-2026-concert",
       "program": [
@@ -319,6 +354,7 @@
       "time": "4:30 PM",
       "admission": "free",
       "location": "Grusin Music Hall, University of Colorado Boulder",
+      "city": "Boulder, CO",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=Grusin+Music+Hall%2C+1020+18th+St%2C+Boulder%2C+CO+80302",
       "info": "https://cupresents.org/show-details/graduate-string-quartet-recital-in-residence-astrodon-quartet-fall-recital",
       "program": [
@@ -342,6 +378,7 @@
       "time": "7:30 PM",
       "admission": "free",
       "location": "Grusin Music Hall, University of Colorado Boulder",
+      "city": "Boulder, CO",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=Grusin+Music+Hall%2C+1020+18th+St%2C+Boulder%2C+CO+80302",
       "info": "https://cupresents.org/show-details/faculty-tuesdays-alex-gonzalez-violin",
       "program": [
@@ -357,6 +394,7 @@
       "date": "2027-01-10",
       "time": "12:00 PM",
       "location": "Greenfield Hall, Manhattan School of Music",
+      "city": "New York, NY",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=Manhattan+School+of+Music%2C+130+Claremont+Ave%2C+New+York%2C+NY+10027"
     },
     {
@@ -364,6 +402,7 @@
       "date": "2027-02-07",
       "time": "3:00 PM",
       "location": "Persephone Cafe & Bakery, 91152 Cape Arago Hwy, Coos Bay, OR",
+      "city": "Coos Bay, OR",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=Persephone+Cafe+%26+Bakery%2C+91152+Cape+Arago+Hwy%2C+Coos+Bay%2C+OR+97420"
     },
     {
@@ -372,6 +411,7 @@
       "time": "7:30 PM",
       "admission": "free",
       "location": "Grusin Music Hall, University of Colorado Boulder",
+      "city": "Boulder, CO",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=Grusin+Music+Hall%2C+1020+18th+St%2C+Boulder%2C+CO+80302",
       "info": "https://cupresents.org/show-details/cu-boulder-soundworks-first-spring-2027-concert"
     },
@@ -382,6 +422,7 @@
       "time": "7:30 PM",
       "admission": "free",
       "location": "Grusin Music Hall, University of Colorado Boulder",
+      "city": "Boulder, CO",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=Grusin+Music+Hall%2C+1020+18th+St%2C+Boulder%2C+CO+80302",
       "info": "https://cupresents.org/show-details/graduate-string-quartet-recital-astrodon-string-quartet-0227",
       "program": [
@@ -403,12 +444,14 @@
       "name": "UNLV Chamber Music Series",
       "date": "2027-03-04",
       "location": "University of Nevada, Las Vegas, NV",
+      "city": "Las Vegas, NV",
       "note": "March 4–5"
     },
     {
       "name": "The Music Room Chamber Players Series",
       "date": "2027-03-10",
       "location": "The Music Room, Halifax, NS",
+      "city": "Halifax, NS",
       "google-maps": "https://www.google.com/maps/search/?api=1&query=The+Music+Room%2C+6181+Lady+Hammond+Rd%2C+Halifax%2C+NS+B3K+2R9",
       "program": [
         {

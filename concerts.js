@@ -10,7 +10,8 @@ async function loadConcerts() {
         // Sort concerts into upcoming and past based on current date/time
         const { upcoming, past } = sortConcertsByDateTime(allConcerts);
 
-        displayConcerts('upcoming-concerts', upcoming, { featureFirst: true });
+        upcomingConcerts = upcoming;
+        renderUpcoming();
         displayConcerts('past-concerts', past, { groupByMonth: true });
 
         // Cards are rendered after the fetch, so draw their icons now
@@ -28,6 +29,92 @@ async function loadConcerts() {
 }
 
 // Note: sortConcertsByDateTime and parseConcertDateTime are now imported from utils.js
+
+// Full names for the state/province code that ends each concert's "city"
+// field ("Boulder, CO"), used to label the region filter.
+const US_REGIONS = {
+    AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado',
+    CT: 'Connecticut', DE: 'Delaware', DC: 'Washington, DC', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii',
+    ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana',
+    ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi',
+    MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire', NJ: 'New Jersey',
+    NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+    OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota',
+    TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington',
+    WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming'
+};
+const CANADA_REGIONS = {
+    AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', NB: 'New Brunswick',
+    NL: 'Newfoundland and Labrador', NS: 'Nova Scotia', NT: 'Northwest Territories', NU: 'Nunavut',
+    ON: 'Ontario', PE: 'Prince Edward Island', QC: 'Quebec', SK: 'Saskatchewan', YT: 'Yukon'
+};
+
+// Region code for a concert: whatever follows the last comma of "city"
+// ("Boulder, CO" -> "CO"). Empty when the concert has no city.
+function getRegionCode(concert) {
+    return concert.city ? concert.city.split(',').pop().trim() : '';
+}
+
+function getRegionName(code) {
+    return US_REGIONS[code] || CANADA_REGIONS[code] || code;
+}
+
+// Upcoming tab state: the full list, and the region code being shown ('' = all)
+let upcomingConcerts = [];
+let activeRegion = '';
+
+// Render the upcoming tab: region filter row, then the (filtered) list.
+// The "Next Concert" highlight only applies to the unfiltered list.
+function renderUpcoming() {
+    renderRegionFilter();
+
+    const shown = activeRegion
+        ? upcomingConcerts.filter(concert => getRegionCode(concert) === activeRegion)
+        : upcomingConcerts;
+    displayConcerts('upcoming-list', shown, { featureFirst: !activeRegion });
+
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+}
+
+// One chip per region, so visitors can see how far the schedule ranges
+// and jump to concerts near them. Hidden when every
+// upcoming concert is in the same region.
+function renderRegionFilter() {
+    const container = document.getElementById('region-filter');
+
+    const counts = new Map();
+    upcomingConcerts.forEach(concert => {
+        const code = getRegionCode(concert);
+        if (code) counts.set(code, (counts.get(code) || 0) + 1);
+    });
+
+    if (counts.size < 2) {
+        container.innerHTML = '';
+        return;
+    }
+
+    // Most concerts first; ties keep schedule order
+    const regions = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+
+    const chip = (code, label, count) => {
+        const active = code === activeRegion;
+        const classes = active
+            ? 'bg-gray-900 text-white border-gray-900'
+            : 'bg-white text-gray-700 border-gray-300 hover:border-gray-500 hover:text-gray-900';
+        return `<button type="button" class="region-chip inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors ${classes}" data-region="${code}" aria-pressed="${active}">
+                    ${label}
+                    <span class="text-xs ${active ? 'text-gray-300' : 'text-gray-400'}">${count}</span>
+                </button>`;
+    };
+
+    container.innerHTML = `
+        <div class="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter concerts by location">
+            ${chip('', 'All', upcomingConcerts.length)}
+            ${regions.map(([code, count]) => chip(code, getRegionName(code), count)).join('')}
+        </div>`;
+}
 
 // Display concerts in the specified container.
 // options.featureFirst renders the first concert as a highlighted "Next Concert" card.
@@ -113,7 +200,7 @@ function createGoogleCalendarUrl(concert, times) {
         action: 'TEMPLATE',
         text: `${concert.name} — Astrodon Quartet`,
         dates: `${times.start}/${times.end}`,
-        location: concert.location
+        location: getFullLocation(concert)
     });
     const details = [concert.description, concert.note, concert.info].filter(Boolean).join('\n');
     if (details) params.set('details', details);
@@ -147,7 +234,7 @@ function createIcsDataUri(concert, times) {
         times.allDay ? `DTSTART;VALUE=DATE:${times.start}` : `DTSTART:${times.start}`,
         times.allDay ? `DTEND;VALUE=DATE:${times.end}` : `DTEND:${times.end}`,
         `SUMMARY:${escapeIcsText(`${concert.name} — Astrodon Quartet`)}`,
-        `LOCATION:${escapeIcsText(concert.location)}`
+        `LOCATION:${escapeIcsText(getFullLocation(concert))}`
     ];
     if (description) lines.push(`DESCRIPTION:${description}`);
     if (concert.info) lines.push(`URL:${concert.info}`);
@@ -205,10 +292,24 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
     const programHTML = concert.program ? createProgramHTML(concert.program) : '';
     const isUpcoming = parseConcertDateTime(concert.date, concert.time) >= new Date();
 
-    // Create location HTML - hyperlink if Google Maps link exists
-    const locationHTML = concert['google-maps']
-        ? `<a href="${concert['google-maps']}" class="relative z-10 underline hover:text-gray-900" target="_blank" rel="noopener">${concert.location}</a>`
-        : `<span>${concert.location}</span>`;
+    // Hyperlink a place name if a Google Maps link exists
+    const mapLink = text => concert['google-maps']
+        ? `<a href="${concert['google-maps']}" class="relative z-10 underline hover:text-gray-900" target="_blank" rel="noopener">${text}</a>`
+        : `<span>${text}</span>`;
+
+    // City label ("Boulder, CO") leads the card so the place is scannable.
+    // When the location is nothing but the city, the label stands in for the
+    // venue line and carries the map link.
+    const locationIsCity = concert.city && concert.location === concert.city;
+    const cityHTML = concert.city
+        ? `<span class="inline-flex items-center gap-1 text-xs md:text-sm font-bold tracking-wider uppercase text-gray-900">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                ${locationIsCity ? mapLink(concert.city) : concert.city}
+            </span>`
+        : '';
+    const locationHTML = locationIsCity ? '' : mapLink(concert.location);
+    const timeAndPlaceHTML = [concert.time, locationHTML].filter(Boolean)
+        .join(' <span class="text-gray-400 mx-1" aria-hidden="true">·</span> ');
 
     // Create details link - only for events with "info" property. Its ::after
     // stretches over the card (the nearest positioned ancestor) so the whole
@@ -251,8 +352,11 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
     const hoverClasses = concert.info
         ? `transition-all hover:shadow-md ${featured ? '' : 'hover:border-gray-400'}`
         : '';
-    const eyebrowHTML = featured
-        ? '<div class="text-xs font-bold tracking-widest uppercase text-gray-500 mb-1">Next Concert</div>'
+    const nextConcertHTML = featured
+        ? '<span class="text-xs font-bold tracking-widest uppercase text-gray-500">Next Concert</span>'
+        : '';
+    const eyebrowHTML = nextConcertHTML || cityHTML
+        ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mb-1">${nextConcertHTML}${cityHTML}</div>`
         : '';
     const titleClasses = featured ? 'text-2xl md:text-3xl font-bold' : 'text-lg md:text-xl font-semibold';
 
@@ -270,10 +374,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
             <div class="min-w-0 flex-1">
                 ${eyebrowHTML}
                 <h3 class="${titleClasses} text-gray-900 ${concert.info ? 'group-hover:underline' : ''}">${concert.name}</h3>
-                <p class="text-sm md:text-base text-gray-600 mt-1 mb-2">
-                    ${concert.time ? `${concert.time} <span class="text-gray-400 mx-1" aria-hidden="true">·</span>` : ''}
-                    ${locationHTML}
-                </p>
+                ${timeAndPlaceHTML ? `<p class="text-sm md:text-base text-gray-600 mt-1 mb-2">${timeAndPlaceHTML}</p>` : ''}
                 ${descriptionHTML}
                 <div class="flex flex-col gap-1.5 text-sm">
                     ${programHTML}
@@ -368,6 +469,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeCalendarMenus();
+    });
+
+    // Region filter chips: delegated because the row re-renders on each click
+    document.getElementById('region-filter').addEventListener('click', (e) => {
+        const chip = e.target.closest('.region-chip');
+        if (!chip) return;
+        activeRegion = chip.dataset.region;
+        renderUpcoming();
+        // Re-rendering replaced the clicked chip, so hand focus to its successor
+        const next = document.querySelector(`.region-chip[data-region="${activeRegion}"]`);
+        if (next) next.focus();
     });
 
     // Add click handlers to tab buttons
