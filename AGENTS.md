@@ -165,7 +165,7 @@ Two stacked photos (`.hero-image`, plain walls on top of graffiti walls) cross-f
 
 The site is black on white with a small set of accents.
 
-- **Fixed paints** (`alley-blue`, `alley-orchid`, `alley-lime`, `alley-yellow` in `tailwind.config.js`), sampled from the Graffiti Alley photos. They are used for the **four strings**: the footer opens with four lines, one per player (Dallas lime 2px, Zach blue 2px, Amelia orchid 3px, Tim yellow 4px), and `setupFooterStrings()` in `components.js` makes each one twang when the pointer crosses it (off under `prefers-reduced-motion`). On `about.html` each musician's instrument label carries their string (`.string .string-1` to `.string-4`). The yellow underline on the current nav link is also fixed.
+- **Fixed paints** (`alley-blue`, `alley-orchid`, `alley-lime`, `alley-yellow` in `tailwind.config.js`), sampled from the Graffiti Alley photos. They are used for the **four strings**: the footer opens with four lines, one per player (Dallas lime 2px, Zach blue 2px, Amelia orchid 3px, Tim yellow 4px). On `about.html` each musician's instrument label carries their string (`.string .string-1` to `.string-4`). The yellow underline on the current nav link is also fixed.
 - **Role colours** (`accent`, `mark`, `note`), which Tailwind reads from the CSS variables `--accent`, `--mark` and `--note` in `assets/css/tailwind-input.css`. Use these classes, not the fixed paints, for page content.
   - `accent` means "you can act on this": link and button hover, focus rings, month labels and icons on concert cards. It must stay dark enough for text on white.
   - `mark` means "you are here": the active tab, the "Next Concert" tag, text selection, the ticketed badge.
@@ -212,7 +212,7 @@ Every external script is loaded with `defer`, including the page scripts at the 
 
 ### Astrodon Easter Egg
 
-Tapping "Astrodon" in the footer copyright (`#footer-astrodon`), typing "astrodon", or the Konami code sends a small low-poly Astrodon along the top footer string; each footstep plucks the string through a `pluck` event on `#footer-strings`. `components.js` wires the triggers and loads `assets/js/astrodon-egg.js` lazily; three.js (pinned in `assets/js/three-loader.js`) only downloads when the dinosaur is summoned. It does nothing under `prefers-reduced-motion` or without WebGL.
+Tapping "Astrodon" in the footer copyright (`#footer-astrodon`), typing "astrodon", or the Konami code sends a small low-poly Astrodon along the top footer string. `components.js` wires the triggers and loads `assets/js/astrodon-egg.js` lazily; three.js (pinned in `assets/js/three-loader.js`) only downloads when the dinosaur is summoned. It does nothing under `prefers-reduced-motion` or without WebGL.
 
 ### SEO Structured Data (JSON-LD)
 

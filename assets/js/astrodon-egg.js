@@ -1,6 +1,6 @@
 // Easter egg: a small low-poly Astrodon (Maryland's state dinosaur, and the
 // quartet's namesake) walks along the top string of the footer, stops halfway
-// to look at you, and wanders off. Each footfall twangs the string.
+// to look at you, and wanders off.
 //
 // Summoned by tapping "Astrodon" in the footer copyright, the Konami code
 // (↑ ↑ ↓ ↓ ← → ← → B A) or typing "astrodon"; components.js wires all three.
@@ -115,15 +115,11 @@ function buildAstrodon(THREE) {
         foot.position.y = -leg.length + 2;
         pivot.add(foot);
         dino.add(pivot);
-        return { ...leg, pivot, lastPhase: leg.phase };
+        return { ...leg, pivot };
     });
 
     dino.rotation.set(0.2, YAW, 0);
     return { dino, body, neck, head, tail, legs, eyes };
-}
-
-function pluckFooterString(svg, fraction, pull) {
-    svg?.dispatchEvent(new CustomEvent('pluck', { detail: { string: 0, fraction, pull } }));
 }
 
 export async function walkAstrodon() {
@@ -210,12 +206,6 @@ export async function walkAstrodon() {
                 legs.forEach(leg => {
                     const phase = (gait + leg.phase) % 1;
                     leg.pivot.rotation.z = LEG_SWING * Math.sin(phase * 2 * Math.PI) * stride;
-                    // Foot comes down at the front of its swing
-                    if (stride > 0.5 && leg.lastPhase < 0.25 && phase >= 0.25) {
-                        const footX = x + leg.x * Math.cos(YAW);
-                        if (footX > 0 && footX < width) pluckFooterString(strings, footX / width, leg.x < 0 ? 2.5 : 1.8);
-                    }
-                    leg.lastPhase = phase;
                 });
 
                 // The look: lift the neck a little, turn the head to face out of the page, blink
