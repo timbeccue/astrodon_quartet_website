@@ -49,7 +49,7 @@ Then open `http://localhost:8000`. Plain `python3 -m http.server` won't work: th
 
 ```
 /
-├── index.html             # Homepage: hero animation, featured concert
+├── index.html             # Homepage: hero animation, featured concert, intro text
 ├── home.js                # Homepage: scroll dissolve + featured concert rendering
 ├── about.html             # Quartet + individual bios, MVV fellowship info
 ├── concerts.html          # Full concert calendar + audience testimonials
@@ -156,6 +156,7 @@ Two stacked photos (`.hero-image`, plain walls on top of graffiti walls) cross-f
 - `.hero` is full width at a 100:65 ratio (100:81 on phones in portrait) and is capped at the window height minus the navbar, so the title is never pushed below the fold on wide screens.
 - The hero photos are `<img>` tags with `srcset` pointing at `assets/images/hero/`. To change a photo, export it at 1000, 1600 and 2400px wide; both photos must share the same framing.
 - With `prefers-reduced-motion: reduce`, nothing pins or fades: the page shows the graffiti photo with the title.
+- The intro section (who the quartet is, plus links to Concerts and About) comes after `.dissolve-container`, outside the pinned block, so its height doesn't enter the dissolve maths. It is the homepage's only static body text, so keep it in the HTML rather than rendering it from JS. It reuses the concert block's container and body size (`text-base md:text-lg`), but its one standalone link is plain text with an arrow rather than a button, so it doesn't compete with the concert block above. On desktop the heading (`md:text-2xl`, semibold) and that link sit in a narrow left column beside the text; on a phone the heading is a small uppercase label above it. `.dissolve-sticky` has no `min-height`, so on a tall window the intro follows the concert block directly instead of sitting below a blank band.
 
 ### Accent Colours
 

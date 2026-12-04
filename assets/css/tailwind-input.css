@@ -151,6 +151,12 @@
   }
 }
 
+/* Hide the "Built with Kit" badge on the Kit signup form (inline and in the footer modal).
+   Outside @layer so Tailwind never purges it; !important beats Kit's injected styles. */
+.formkit-powered-by-convertkit-container {
+  display: none !important;
+}
+
 /* Homepage hero: two stacked photos that cross-fade as the page scrolls (driven by home.js) */
 @layer base {
   html.home,
@@ -173,7 +179,8 @@
     top: var(--navbar-height, 65px);
     left: 0;
     width: 100%;
-    min-height: 100vh;
+    /* No min-height: on a tall window the block is shorter than the screen, and a
+       forced full-screen height left a blank band above the intro section */
     display: flex;
     flex-direction: column;
     align-items: center;

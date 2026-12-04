@@ -106,6 +106,31 @@
             </div>
         </div>
 
+        <!-- Intro: who the quartet is, as static text for visitors and search engines.
+             It sits below the pinned block so it has no effect on the scroll dissolve.
+             Same container and body size as the concert block above it. On desktop the
+             heading and the About link sit in a narrow left column beside the text; on a
+             phone the heading shrinks to a small label and they stack as label, text, link. -->
+        <section class="bg-white border-t border-gray-200">
+            <div class="max-w-6xl mx-auto px-8 pt-12 md:pt-16">
+                <div class="grid grid-cols-1 gap-y-4 md:grid-cols-[18rem_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-12 md:gap-y-5">
+                    <h2 class="md:col-start-1 md:row-start-1 text-xs font-bold tracking-widest uppercase text-gray-500 md:text-2xl md:font-semibold md:leading-snug md:tracking-normal md:normal-case md:text-gray-900 md:text-balance">A string quartet based in Boulder, Colorado</h2>
+                    <div class="md:col-start-2 md:row-start-1 md:row-span-2 max-w-3xl">
+                        <p class="text-base md:text-lg text-gray-600">
+                            We're the Astrodon Quartet, a string quartet that began in Baltimore and is now based in Boulder, Colorado. As the graduate quartet in residence at the University of Colorado Boulder, we study with the Takács Quartet and perform <a href="/concerts" class="underline underline-offset-4 decoration-gray-300 hover:text-accent hover:decoration-accent transition-colors">across the United States and Canada</a>.
+                        </p>
+                        <p class="text-base md:text-lg text-gray-600 mt-3">
+                            We believe string quartet music should be shared with everyone, so alongside our concerts we play in schools, libraries, hospitals and shelters. We're also available for concerts, weddings and private events.
+                        </p>
+                    </div>
+                    <a href="/about" class="group md:col-start-1 md:row-start-2 self-start justify-self-start inline-flex items-center gap-2 font-semibold text-gray-900 hover:text-accent transition-colors no-underline">
+                        Meet the musicians
+                        <svg class="w-4 h-4 flex-shrink-0 text-gray-400 transition group-hover:translate-x-1 group-hover:text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
     </main>
 </body>
 </html>
