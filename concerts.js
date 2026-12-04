@@ -294,7 +294,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
 
     // Hyperlink a place name if a Google Maps link exists
     const mapLink = text => concert['google-maps']
-        ? `<a href="${concert['google-maps']}" class="relative z-10 underline underline-offset-2 decoration-gray-300 hover:text-accent hover:decoration-accent transition-colors" target="_blank" rel="noopener">${text}</a>`
+        ? `<a href="${concert['google-maps']}" class="underline underline-offset-2 decoration-gray-300 hover:text-accent hover:decoration-accent transition-colors" target="_blank" rel="noopener">${text}</a>`
         : `<span>${text}</span>`;
 
     // City label ("Boulder, CO") leads the card so the place is scannable.
@@ -311,14 +311,13 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
     const timeAndPlaceHTML = [concert.time, locationHTML].filter(Boolean)
         .join(' <span class="text-gray-400 mx-1" aria-hidden="true">·</span> ');
 
-    // Create details link - only for events with "info" property. Its ::after
-    // stretches over the card (the nearest positioned ancestor) so the whole
-    // card is clickable; other controls sit above it with relative z-10.
+    // Create details link - only for events with "info" property. Only the
+    // button itself opens the link, so the rest of the card stays selectable.
     const detailsStyle = isUpcoming
-        ? 'bg-gray-900 text-white border-gray-900 group-hover:bg-accent group-hover:border-accent'
-        : 'bg-white text-gray-700 border-gray-300 group-hover:bg-gray-50';
+        ? 'bg-gray-900 text-white border-gray-900 hover:bg-accent hover:border-accent'
+        : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50';
     const infoButtonHTML = concert.info
-        ? `<a href="${concert.info}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md border transition-colors after:absolute after:inset-0 after:rounded-lg ${detailsStyle}" target="_blank" rel="noopener" aria-label="Event details for ${concert.name.replace(/"/g, '&quot;')} (opens in a new tab)">Event details <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
+        ? `<a href="${concert.info}" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md border transition-colors ${detailsStyle}" target="_blank" rel="noopener" aria-label="Event details for ${concert.name.replace(/"/g, '&quot;')} (opens in a new tab)">Event details <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
         : '';
 
     // Create note HTML - for special notes like "Contact us for tickets"
@@ -348,10 +347,6 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
     const cardClasses = featured
         ? 'border-2 border-gray-900 p-5 md:p-8 mb-8'
         : 'border border-gray-200 p-4 md:p-5 mb-3';
-    // Only cards with a link react to hover, so nothing looks clickable when it isn't
-    const hoverClasses = concert.info
-        ? `transition-all hover:shadow-md ${featured ? '' : 'hover:border-gray-400'}`
-        : '';
     const nextConcertHTML = featured
         ? '<span class="text-xs font-bold tracking-widest uppercase text-gray-900 bg-mark px-1.5 py-0.5 rounded-sm">Next Concert</span>'
         : '';
@@ -369,11 +364,11 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
         : '';
 
     return `
-        <div class="group relative bg-white rounded-lg flex items-start gap-3 md:gap-4 ${cardClasses} ${hoverClasses}">
+        <div class="bg-white rounded-lg flex items-start gap-3 md:gap-4 ${cardClasses}">
             ${createDateBlockHTML(concert.date, { featured, showYear })}
             <div class="min-w-0 flex-1">
                 ${eyebrowHTML}
-                <h3 class="${titleClasses} text-gray-900 ${concert.info ? 'group-hover:underline' : ''}">${concert.name}</h3>
+                <h3 class="${titleClasses} text-gray-900">${concert.name}</h3>
                 ${timeAndPlaceHTML ? `<p class="text-sm md:text-base text-gray-600 mt-1 mb-2">${timeAndPlaceHTML}</p>` : ''}
                 ${descriptionHTML}
                 <div class="flex flex-col gap-1.5 text-sm">
