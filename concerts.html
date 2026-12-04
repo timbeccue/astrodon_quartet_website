@@ -39,12 +39,13 @@
     <script src="components/components.js"></script>
 </head>
 <body class="font-sans text-gray-800">
+    <!-- Featured Image: full-bleed, outside <main>'s max-width container -->
+    <div class="w-full">
+        <img src="assets/images/concerts-page/hall-performance.webp" srcset="assets/images/concerts-page/hall-performance-900.webp 900w, assets/images/concerts-page/hall-performance-1300.webp 1300w, assets/images/concerts-page/hall-performance.webp 1824w" sizes="100vw" width="1824" height="982" fetchpriority="high" alt="The Astrodon Quartet performing on stage in a wood-paneled recital hall" class="w-full h-auto aspect-[16/9] max-h-[75vh] object-cover">
+    </div>
+
     <main class="theme-hall max-w-7xl mx-auto px-8 py-12 min-h-[calc(100vh-100px)]">
         <h1 class="sr-only">Astrodon Quartet Concert Schedule</h1>
-        <!-- Featured Image -->
-        <div class="-mx-8 -mt-12 mb-8 md:mx-0 md:mt-0 md:mb-12">
-            <img src="assets/images/concerts-page/hall-performance.webp" srcset="assets/images/concerts-page/hall-performance-900.webp 900w, assets/images/concerts-page/hall-performance-1300.webp 1300w, assets/images/concerts-page/hall-performance.webp 1824w" sizes="(min-width: 1280px) 1216px, (min-width: 768px) calc(100vw - 4rem), 100vw" width="1824" height="982" fetchpriority="high" alt="The Astrodon Quartet performing on stage in a wood-paneled recital hall" class="w-full h-auto aspect-[16/9] object-cover">
-        </div>
 
         <!-- Testimonials Section -->
         <div class="hidden w-full bg-white py-10 mb-8 md:mb-12 pt-4" id="testimonials-section">
