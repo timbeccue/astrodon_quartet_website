@@ -78,6 +78,9 @@ Then open `http://localhost:8000`. Plain `python3 -m http.server` won't work: th
     │   ├── concerts-data.json   # Concert listings
     │   ├── outreach-data.json   # Community events
     │   └── quotes-data.json     # Audience testimonials (used by concerts.html)
+    ├── js/
+    │   ├── astrodon-egg.js      # Footer easter egg: a low-poly dinosaur walks the top string (three.js)
+    │   └── three-loader.js      # Loads three.js on demand from a pinned CDN build
     ├── images/            # WebP preferred, .jpg fallback
     │   └── hero/          # Homepage hero photos at 1000/1600/2400px wide (srcset)
     └── favicon/           # Browser icons + site.webmanifest
@@ -206,6 +209,10 @@ Every page follows this head structure:
 ### Email Signup (Kit)
 
 `concerts.html` embeds the Kit form inline with a one-line script (`data-uid="c8c41a4f69"`). The footer's "Join our mailing list" link opens the same form in a `<dialog>` modal, with `components.js` loading Kit's script on first open; on pages where the form is already inline, the link scrolls to it and blinks an outline around it instead, so Kit's script never runs twice on a page. The form's text, colors, and custom CSS are all managed in Kit, and edits there appear on the site without a code change. Subscribers are stored in Kit.
+
+### Astrodon Easter Egg
+
+Tapping "Astrodon" in the footer copyright (`#footer-astrodon`), typing "astrodon", or the Konami code sends a small low-poly Astrodon along the top footer string; each footstep plucks the string through a `pluck` event on `#footer-strings`. `components.js` wires the triggers and loads `assets/js/astrodon-egg.js` lazily; three.js (pinned in `assets/js/three-loader.js`) only downloads when the dinosaur is summoned. It does nothing under `prefers-reduced-motion` or without WebGL.
 
 ### SEO Structured Data (JSON-LD)
 

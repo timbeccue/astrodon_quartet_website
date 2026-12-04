@@ -58,6 +58,7 @@
             document.body.insertAdjacentHTML('beforeend', html);
             setupSignupModal();
             setupFooterStrings();
+            setupAstrodonEgg();
         } catch (error) {
             console.error('Error loading footer:', error);
         }
@@ -138,6 +139,25 @@
         svg.addEventListener('pointerleave', () => {
             lastY = null;
         });
+
+        // Lets other scripts pluck a string: detail { string: index from the top, fraction: 0-1 along it, pull: px }
+        svg.addEventListener('pluck', event => {
+            const { string: index, fraction, pull } = event.detail;
+            if (reducedMotion.matches || !strings[index]) return;
+            pluck(strings[index], fraction * VIEW_WIDTH, Math.max(-MAX_PULL, Math.min(MAX_PULL, pull)));
+        });
+    }
+
+    // Easter egg: tapping "Astrodon" in the footer copyright, typing "astrodon" or the
+    // Konami code sends a little dinosaur along the top string. The module is small;
+    // three.js itself only loads when the dinosaur is summoned.
+    function setupAstrodonEgg() {
+        const loadEgg = () => import('/assets/js/astrodon-egg.js');
+        document.getElementById('footer-astrodon')?.addEventListener('click', () => {
+            loadEgg().then(egg => egg.walkAstrodon());
+        });
+        const whenIdle = window.requestIdleCallback || (callback => setTimeout(callback, 2000));
+        whenIdle(() => loadEgg().then(egg => egg.installAstrodonEgg()));
     }
 
     // Footer "Join our mailing list" link: opens the Kit signup form in a modal
