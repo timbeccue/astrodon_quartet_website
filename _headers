@@ -1,0 +1,23 @@
+# Cloudflare Pages response headers.
+# The whole repo is deployed as-is, so these keep non-page files out of search results.
+
+/components/*
+  X-Robots-Tag: noindex
+
+/AGENTS.md
+  X-Robots-Tag: noindex
+
+/CLAUDE.md
+  X-Robots-Tag: noindex
+
+/package.json
+  X-Robots-Tag: noindex
+
+/package-lock.json
+  X-Robots-Tag: noindex
+
+/tailwind.config.js
+  X-Robots-Tag: noindex
+
+/dev-server.py
+  X-Robots-Tag: noindex

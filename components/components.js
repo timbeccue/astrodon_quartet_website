@@ -10,7 +10,7 @@
     // Load navbar
     async function loadNavbar() {
         try {
-            const response = await fetch('components/navbar.html');
+            const response = await fetch('/components/navbar.html');
             const html = await response.text();
             document.body.insertAdjacentHTML('afterbegin', html);
 
@@ -52,7 +52,7 @@
     // Load footer
     async function loadFooter() {
         try {
-            const response = await fetch('components/footer.html');
+            const response = await fetch('/components/footer.html');
             const html = await response.text();
             document.body.insertAdjacentHTML('beforeend', html);
             setupSignupModal();

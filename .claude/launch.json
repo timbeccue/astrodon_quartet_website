@@ -4,7 +4,7 @@
     {
       "name": "static-site",
       "runtimeExecutable": "sh",
-      "runtimeArgs": ["-c", "python3 -m http.server \"$PORT\""],
+      "runtimeArgs": ["-c", "python3 dev-server.py \"$PORT\""],
       "port": 8123,
       "autoPort": true
     }
