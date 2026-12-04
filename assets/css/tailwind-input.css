@@ -27,3 +27,112 @@
     }
   }
 }
+
+/* Homepage hero: two stacked photos that cross-fade as the page scrolls (driven by home.js) */
+@layer base {
+  html.home,
+  html.home body {
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer components {
+  /* Tall scroll track; home.js sets its real height */
+  .dissolve-container {
+    position: relative;
+    height: 200vh;
+    background: #fff;
+  }
+
+  /* Pinned under the navbar while the track scrolls past */
+  .dissolve-sticky {
+    position: sticky;
+    top: var(--navbar-height, 65px);
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #fff;
+  }
+
+  /* Photo area: full width, never taller than the window below the navbar */
+  .hero {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    aspect-ratio: 100 / 65;
+    max-height: calc(100vh - var(--navbar-height, 65px));
+    max-height: calc(100svh - var(--navbar-height, 65px));
+    overflow: hidden;
+  }
+
+  /* When the hero is height-capped the photo crops mostly from the top, keeping the musicians' feet in frame */
+  .hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 90%;
+  }
+
+  /* Phones in portrait: taller frame, which crops the sides of the photo */
+  @media (max-width: 768px) and (orientation: portrait) {
+    .hero {
+      aspect-ratio: 100 / 81;
+    }
+  }
+
+  .dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    z-index: 5;
+  }
+
+  .text-overlay {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    width: 90%;
+    max-width: 1000px;
+    opacity: 0;
+  }
+
+  .text-overlay h1 {
+    font-family: 'Fugaz One', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 400;
+    color: white;
+    text-shadow: 8px 8px 1px #000000;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  /* Reduced motion: no pinning or cross-fade, just the final photo with the title */
+  @media (prefers-reduced-motion: reduce) {
+    .dissolve-container {
+      height: auto !important;
+    }
+
+    .dissolve-sticky {
+      position: static;
+      min-height: 0;
+    }
+
+    .hero-image-top {
+      opacity: 0 !important;
+    }
+
+    .dark-overlay,
+    .text-overlay {
+      opacity: 1 !important;
+    }
+  }
+}

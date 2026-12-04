@@ -17,7 +17,7 @@ Static website for the Astrodon Quartet, a professional string quartet in Baltim
 | Markup | HTML5 | One file per page |
 | Styles | Tailwind CSS v3 | **Compiled locally** — not CDN |
 | Fonts | Google Fonts | Manrope (body), Fugaz One (hero display) |
-| Icons | Lucide (CDN) | `lucide.createIcons()` after DOM updates |
+| Icons | Lucide (CDN) | `lucide.createIcons()` after DOM updates. The homepage does not load Lucide; `home.js` inlines the four icons it needs |
 | JS | Vanilla ES6+ | No framework, no bundler |
 | Data | JSON files | Editable without code changes |
 | Build | npm + Tailwind CLI | Node.js required |
@@ -51,6 +51,7 @@ Then open `http://localhost:8000`.
 ```
 /
 ├── index.html             # Homepage: hero animation, featured concert
+├── home.js                # Homepage: scroll dissolve + featured concert rendering
 ├── about.html             # Quartet + individual bios, MVV fellowship info
 ├── concerts.html          # Full concert calendar + audience testimonials
 ├── community.html         # Outreach and education activities
@@ -76,6 +77,7 @@ Then open `http://localhost:8000`.
     │   ├── outreach-data.json   # Community events
     │   └── quotes-data.json     # Audience testimonials (used by concerts.html)
     ├── images/            # WebP preferred, .jpg fallback
+    │   └── hero/          # Homepage hero photos at 1000/1600/2400px wide (srcset)
     └── favicon/           # Browser icons + site.webmanifest
 ```
 
@@ -136,7 +138,7 @@ On the concerts page, each card shows a compact date block (month / day / weekda
 
 ### Component Loading
 
-`components.js` fetches and injects `navbar.html` + `footer.html` asynchronously on every page. Must load before page scripts. Navbar height is calculated with a `setTimeout(..., 50)` delay to ensure the injected HTML is rendered first.
+`components.js` fetches and injects `navbar.html` + `footer.html` asynchronously on every page. Must load before page scripts. Once the navbar is in the DOM it dispatches a `navbar:loaded` event on `document`; `home.js` listens for it to measure the navbar and set the `--navbar-height` CSS variable.
 
 ### Lucide Icons
 
@@ -144,11 +146,13 @@ Always call `lucide.createIcons()` after any dynamic DOM update that introduces 
 
 ### Homepage Scroll Dissolve
 
-Scroll-triggered image dissolve effect with device-adaptive container heights:
-- Mobile/touch: `275vh`
-- Desktop/mouse: `400vh`
+Two stacked photos (`.hero-image`, plain walls on top of graffiti walls) cross-fade as the page scrolls, then the title fades in. Markup is in `index.html`, styles are in `assets/css/tailwind-input.css`, and behavior is in `home.js`.
 
-Device detection: `('ontouchstart' in window) || (navigator.maxTouchPoints > 0)` + `window.innerWidth < 768`.
+- `.dissolve-container` is a tall scroll track; `.dissolve-sticky` (hero + concert section) pins under the navbar while it scrolls past.
+- Requested track height: `275vh` on touch devices, `200vh` with a mouse (`TOUCH_TRACK_VH` / `MOUSE_TRACK_VH` in `home.js`). `updateDissolveLayout()` raises it when needed so the dissolve finishes before the pinned block is released.
+- `.hero` is full width at a 100:65 ratio (100:81 on phones in portrait) and is capped at the window height minus the navbar, so the title is never pushed below the fold on wide screens.
+- The hero photos are `<img>` tags with `srcset` pointing at `assets/images/hero/`. To change a photo, export it at 1000, 1600 and 2400px wide; both photos must share the same framing.
+- With `prefers-reduced-motion: reduce`, nothing pins or fades: the page shows the graffiti photo with the title.
 
 ### HTML Page Template
 
@@ -166,6 +170,8 @@ Every page follows this head structure:
 <!-- page-specific scripts -->
 ```
 
+`index.html` differs: it has no Lucide script, and loads `components/components.js`, `utils.js` and `home.js` with `defer`.
+
 **Canonical URL rule**: always `https://www.astrodonquartet.com/<page>` — www host, no `.html` extension (Cloudflare Pages redirects the apex domain and `.html` URLs to this form). Applies to canonicals, og:url, twitter:url, and `sitemap.xml`. When adding a page, add it to `sitemap.xml`.
 
 ### Email Signup (Kit)
@@ -175,14 +181,14 @@ Every page follows this head structure:
 ### SEO Structured Data (JSON-LD)
 
 - **MusicGroup**: static `<script type="application/ld+json">` block duplicated in the heads of `index.html` and `about.html` (members, socials, location). If member info changes, update both.
-- **MusicEvent**: generated at runtime from `concerts-data.json` by `injectConcertSchema(upcoming)` in `utils.js` — called by `concerts.js` and the homepage's inline concert script. Stays in sync automatically when concert data changes.
+- **MusicEvent**: generated at runtime from `concerts-data.json` by `injectConcertSchema(upcoming)` in `utils.js` — called by `concerts.js` and `home.js`. Stays in sync automatically when concert data changes.
 
 ---
 
 ## Content Notes
 
 - **Fellowship**: Individual bios on `about.html` reference Mount Vernon Virtuosi (MVV) fellowship. The fellowship section was removed from `index.html` homepage as of commit `67404be`.
-- **Concert data**: Schedule through ~August 2026 as of last update.
+- **Concert data**: Schedule through ~March 2027 as of December 2026.
 - **Testimonials**: Audience quotes in `quotes-data.json`, displayed on concerts page (currently hidden via `hidden` class).
 - **Open Graph / Twitter Card**: Meta tags + meta description + canonical on all pages; cover image at `assets/images/site-preview.jpg`. See "HTML Page Template" above.
 - **Structured data**: See "SEO Structured Data (JSON-LD)" above.

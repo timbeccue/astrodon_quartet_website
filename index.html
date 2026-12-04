@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,262 +61,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Fugaz+One&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="components/components.js"></script>
-    <script src="utils.js"></script>
-    <script>
-        // Load homepage concert data
-        fetch('assets/data/concerts-data.json')
-            .then(response => response.json())
-            .then(data => {
-                const concerts = data.concerts || [];
-                const now = new Date();
-
-                // Filter and sort upcoming concerts
-                const upcomingConcerts = concerts
-                    .filter(concert => parseConcertDateTime(concert.date, concert.time) >= now)
-                    .sort((a, b) => {
-                        const dateA = parseConcertDateTime(a.date, a.time);
-                        const dateB = parseConcertDateTime(b.date, b.time);
-                        return dateA - dateB;
-                    });
-
-                // Add MusicEvent structured data for search engines (from utils.js)
-                injectConcertSchema(upcomingConcerts);
-
-                if (upcomingConcerts.length > 0) {
-                    // Soonest concert flagged "featured", or the soonest overall if none are flagged
-                    const homepageConcert = upcomingConcerts.find(concert => concert.featured) || upcomingConcerts[0];
-                    const concertEl = document.getElementById('next-concert');
-
-                    // Format the date using shared utility function
-                    const formattedDate = formatDate(homepageConcert.date);
-
-                    // Create location HTML - hyperlink if Google Maps link exists
-                    const locationHTML = homepageConcert['google-maps']
-                        ? `<a href="${homepageConcert['google-maps']}" class="text-gray-700 hover:text-gray-900 underline" target="_blank" rel="noopener">${homepageConcert.location}</a>`
-                        : `<span class="text-gray-700">${homepageConcert.location}</span>`;
-
-                    // Create info button HTML - only for events with "info" property
-                    const infoButtonHTML = homepageConcert.info
-                        ? `<a href="${homepageConcert.info}" class="inline-flex items-center gap-1 mt-3 text-sm text-blue-600 hover:text-blue-800 hover:underline transition-colors" target="_blank" rel="noopener">More Info <i data-lucide="external-link" class="w-3 h-3"></i></a>`
-                        : '';
-
-                    // Create partner HTML - partnership credit with optional logo
-                    const partnerHTML = homepageConcert.partner
-                        ? `<div class="flex items-center gap-2 mt-2">
-                                ${homepageConcert.partner.logo ? `<img src="${homepageConcert.partner.logo}" alt="" class="w-12 h-12 object-contain flex-shrink-0">` : ''}
-                                <span class="text-sm md:text-base text-gray-500 italic">${homepageConcert.partner.text}</span>
-                            </div>`
-                        : '';
-
-                    concertEl.innerHTML = `
-                        <h3 class="text-2xl md:text-3xl font-semibold text-gray-900 mb-4">${homepageConcert.name}</h3>
-                        <div class="flex flex-col gap-2 text-base md:text-lg">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="calendar" class="w-5 h-5 text-gray-500"></i>
-                                <span class="text-gray-700">${formattedDate}</span>
-                                ${homepageConcert.time ? `<span class="text-gray-400">•</span><i data-lucide="clock" class="w-5 h-5 text-gray-500"></i><span class="text-gray-700">${homepageConcert.time}</span>` : ''}
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="map-pin" class="w-5 h-5 text-gray-500"></i>
-                                ${locationHTML}
-                            </div>
-                            ${partnerHTML}
-                            ${infoButtonHTML}
-                        </div>
-                    `;
-
-                    // Initialize Lucide icons for the newly added content
-                    if (typeof lucide !== 'undefined') {
-                        lucide.createIcons();
-                    }
-
-                    if (typeof window.updateDissolveLayout === 'function') {
-                        window.updateDissolveLayout();
-                    }
-                } else {
-                    document.getElementById('next-concert').innerHTML = `
-                        <p class="text-xl text-gray-500 italic">No upcoming concerts scheduled at this time.</p>
-                    `;
-
-                    if (typeof window.updateDissolveLayout === 'function') {
-                        window.updateDissolveLayout();
-                    }
-                }
-            })
-            .catch(error => {
-                console.error('Error loading concert data:', error);
-
-                if (typeof window.updateDissolveLayout === 'function') {
-                    window.updateDissolveLayout();
-                }
-            });
-    </script>
+    <script src="components/components.js" defer></script>
+    <script src="utils.js" defer></script>
+    <script src="home.js" defer></script>
 </head>
 <body class="font-sans text-gray-800">
-    <style>
-        /* Prevent overscroll bouncing */
-        html, body {
-            overscroll-behavior-y: none;
-            background: #ffffff;
-        }
-
-        .dissolve-container {
-            height: 400vh;
-            position: relative;
-            background: #ffffff;
-        }
-
-        .dissolve-sticky {
-            position: sticky;
-            top: var(--navbar-height, 72px);
-            left: 0;
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            background: #ffffff;
-        }
-
-        .image-wrapper {
-            position: relative;
-            width: 100%;
-            height: 0;
-            padding-bottom: 65%; /* 3:2 aspect ratio (2/3 = 0.6667) */
-            max-width: 100%;
-        }
-
-        .image-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-        }
-
-        /* Mobile portrait: taller container + crop 10% from each side */
-        @media (max-width: 768px) and (orientation: portrait) {
-            .image-wrapper {
-                padding-bottom: 81%; /* Taller aspect ratio for mobile portrait */
-            }
-
-            .image-layer {
-                background-size: 125%; /* 100/80 = 125% to show center 80% horizontally */
-                background-position: center;
-            }
-        }
-
-        .image-bottom {
-            background-image: url('assets/images/colorwalls.jpg');
-        }
-
-        .image-top {
-            background-image: url('assets/images/plainwalls.webp');
-            opacity: 1;
-            transition: none;
-        }
-
-        .text-overlay {
-            position: absolute;
-            bottom: 15%;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-            z-index: 10;
-            width: 90%;
-            max-width: 1000px;
-            opacity: 0;
-            transition: none;
-        }
-
-        .text-overlay h1 {
-            font-family: 'Fugaz One', sans-serif;
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 400;
-            color: white;
-            /* text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8); */
-            text-shadow: 8px 8px 1px #000000;
-            line-height: 1.2;
-            margin: 0;
-        }
-        .text-overlay h2 {
-            font-size: clamp(1.25rem, 3vw, 2rem);
-            font-weight: 300;
-            color: rgba(255, 255, 255, 0.95);
-            /* text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6); */
-            line-height: 1.4;
-            margin-top: 0.75rem;
-        }
-
-        .dark-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.4);
-            opacity: 0;
-            transition: none;
-            z-index: 5;
-        }
-    </style>
-
     <main class="min-h-[calc(100vh-100px)]">
 
-        <!-- Debug Overlay -->
-        <div id="debugOverlay" hidden style="position: fixed; top: 100px; right: 20px; background: rgba(0,0,0,0.9); color: white; padding: 15px; font-family: monospace; font-size: 12px; z-index: 9999; border-radius: 8px; max-width: 300px;">
-            <div style="font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid #444; padding-bottom: 5px;">Scroll Debug Panel</div>
-
-            <div style="margin-bottom: 10px;">
-                <div>Device Type: <span id="debugDeviceType">-</span></div>
-                <div>Container Height: <span id="debugContainerHeight">-</span>vh</div>
-            </div>
-
-            <div style="border-top: 1px solid #444; padding-top: 10px; margin-top: 10px;">
-                <div>Overall Progress: <span id="debugProgress">0</span>%</div>
-                <div>Transition Progress: <span id="debugTransition">0</span>%</div>
-                <div>Text Progress: <span id="debugText">0</span>%</div>
-                <div>Phase: <span id="debugPhase">-</span></div>
-            </div>
-
-            <div style="border-top: 1px solid #444; padding-top: 10px; margin-top: 10px;">
-                <div style="font-weight: bold; margin-bottom: 8px;">Configure Heights:</div>
-
-                <div style="margin-bottom: 8px;">
-                    <label style="display: block; font-size: 11px;">Mobile Touch:</label>
-                    <input type="range" id="mobileSlider" min="100" max="400" step="25" value="275" style="width: 100%;">
-                    <span id="mobileValue">275</span>vh
-                </div>
-
-                <div style="margin-bottom: 8px;">
-                    <label style="display: block; font-size: 11px;">Hybrid Laptop:</label>
-                    <input type="range" id="hybridSlider" min="100" max="400" step="25" value="275" style="width: 100%;">
-                    <span id="hybridValue">275</span>vh
-                </div>
-
-                <div style="margin-bottom: 8px;">
-                    <label style="display: block; font-size: 11px;">Desktop/Mouse:</label>
-                    <input type="range" id="desktopSlider" min="100" max="400" step="25" value="400" style="width: 100%;">
-                    <span id="desktopValue">400</span>vh
-                </div>
-
-                <div style="margin-top: 10px; display: flex; gap: 5px;">
-                    <button id="applyButton" style="flex: 1; padding: 5px; background: #4CAF50; border: none; color: white; border-radius: 4px; cursor: pointer; font-size: 11px;">Apply</button>
-                    <button id="resetButton" style="flex: 1; padding: 5px; background: #666; border: none; color: white; border-radius: 4px; cursor: pointer; font-size: 11px;">Reset</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Scroll Dissolve Section -->
+        <!-- Scroll Dissolve Section (styles in tailwind-input.css, behavior in home.js) -->
         <div class="dissolve-container">
             <div class="dissolve-sticky">
-                <div class="image-wrapper">
-                    <div class="image-layer image-bottom"></div>
-                    <div class="image-layer image-top" id="topImage"></div>
+                <div class="hero">
+                    <img class="hero-image"
+                         src="assets/images/hero/colorwalls-1600.webp"
+                         srcset="assets/images/hero/colorwalls-1000.webp 1000w, assets/images/hero/colorwalls-1600.webp 1600w, assets/images/hero/colorwalls-2400.webp 2400w"
+                         sizes="(max-width: 768px) and (orientation: portrait) 125vw, 100vw"
+                         width="2400" height="1596" alt="" decoding="async" fetchpriority="low">
+                    <img class="hero-image hero-image-top" id="topImage"
+                         src="assets/images/hero/plainwalls-1600.webp"
+                         srcset="assets/images/hero/plainwalls-1000.webp 1000w, assets/images/hero/plainwalls-1600.webp 1600w, assets/images/hero/plainwalls-2400.webp 2400w"
+                         sizes="(max-width: 768px) and (orientation: portrait) 125vw, 100vw"
+                         width="2400" height="1596" alt="The four members of the Astrodon Quartet standing in an alley" fetchpriority="high">
                     <div class="dark-overlay" id="darkOverlay"></div>
                     <div class="text-overlay" id="textOverlay">
                         <h1>Astrodon Quartet</h1>
@@ -331,7 +96,7 @@
                             <div>
                                 <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-8">Upcoming Concert:</h2>
                                 <div id="next-concert" class="space-y-4">
-                                    <!-- Concert info will be loaded here -->
+                                    <!-- Concert info is rendered here by home.js -->
                                 </div>
                             </div>
 
@@ -349,181 +114,5 @@
         </div>
 
     </main>
-
-    <script>
-        const dissolveContainer = document.querySelector('.dissolve-container');
-        const dissolveSticky = document.querySelector('.dissolve-sticky');
-        const topImage = document.getElementById('topImage');
-        const textOverlay = document.getElementById('textOverlay');
-        const darkOverlay = document.getElementById('darkOverlay');
-        const dissolveStart = 0;
-        const dissolveEnd = 0.75;
-        const textStart = 0.25;
-        const textEnd = 0.55;
-        const stickyReleaseBuffer = 8;
-
-        // Device detection and scroll height configuration
-        let scrollHeights = {
-            mobile: 275,
-            hybrid: 275,
-            desktop: 400
-        };
-
-        function detectDeviceType() {
-            const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-            const isMobile = window.innerWidth < 768;
-
-            if (hasTouch && isMobile) {
-                return { type: 'mobile', height: scrollHeights.mobile, label: 'Mobile Touch' };
-            } else if (hasTouch && !isMobile) {
-                return { type: 'hybrid', height: scrollHeights.hybrid, label: 'Hybrid (Touch Laptop)' };
-            } else {
-                return { type: 'desktop', height: scrollHeights.desktop, label: 'Desktop/Mouse' };
-            }
-        }
-
-        function setContainerHeight(height) {
-            const requestedHeightPx = (height / 100) * window.innerHeight;
-            const stickyHeight = dissolveSticky.offsetHeight;
-            const navbarHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--navbar-height')) || 0;
-            const minimumHeightPx = Math.ceil(
-                (stickyHeight + navbarHeight - (dissolveEnd * window.innerHeight)) / (1 - dissolveEnd)
-            ) + stickyReleaseBuffer;
-            const finalHeightPx = Math.max(requestedHeightPx, minimumHeightPx, window.innerHeight + 1);
-
-            dissolveContainer.style.height = `${finalHeightPx}px`;
-            document.getElementById('debugContainerHeight').textContent = Math.round((finalHeightPx / window.innerHeight) * 100);
-            handleScroll();
-        }
-
-        function updateDissolveLayout() {
-            const newDeviceInfo = detectDeviceType();
-            document.getElementById('debugDeviceType').textContent = newDeviceInfo.label;
-            setContainerHeight(newDeviceInfo.height);
-        }
-
-        window.updateDissolveLayout = updateDissolveLayout;
-
-        // Initialize device detection and set height
-        updateDissolveLayout();
-
-        // Wire up sliders to update value displays
-        document.getElementById('mobileSlider').addEventListener('input', (e) => {
-            document.getElementById('mobileValue').textContent = e.target.value;
-        });
-        document.getElementById('hybridSlider').addEventListener('input', (e) => {
-            document.getElementById('hybridValue').textContent = e.target.value;
-        });
-        document.getElementById('desktopSlider').addEventListener('input', (e) => {
-            document.getElementById('desktopValue').textContent = e.target.value;
-        });
-
-        // Apply button: Update scroll heights and re-detect
-        document.getElementById('applyButton').addEventListener('click', () => {
-            scrollHeights.mobile = parseInt(document.getElementById('mobileSlider').value);
-            scrollHeights.hybrid = parseInt(document.getElementById('hybridSlider').value);
-            scrollHeights.desktop = parseInt(document.getElementById('desktopSlider').value);
-
-            updateDissolveLayout();
-        });
-
-        // Reset button: Restore defaults
-        document.getElementById('resetButton').addEventListener('click', () => {
-            scrollHeights.mobile = 275;
-            scrollHeights.hybrid = 275;
-            scrollHeights.desktop = 400;
-
-            document.getElementById('mobileSlider').value = 275;
-            document.getElementById('hybridSlider').value = 275;
-            document.getElementById('desktopSlider').value = 400;
-
-            document.getElementById('mobileValue').textContent = 275;
-            document.getElementById('hybridValue').textContent = 275;
-            document.getElementById('desktopValue').textContent = 400;
-
-            updateDissolveLayout();
-        });
-
-        function handleScroll() {
-            const containerRect = dissolveContainer.getBoundingClientRect();
-            const containerTop = containerRect.top;
-            const containerHeight = containerRect.height;
-            const windowHeight = window.innerHeight;
-
-            // Calculate overall progress through the dissolve section (0 to 1)
-            const progress = Math.max(0, Math.min(1, -containerTop / (containerHeight - windowHeight)));
-
-            // Calculate dissolve opacity (1 -> 0)
-            let dissolveOpacity;
-            if (progress < dissolveStart) {
-                dissolveOpacity = 1;
-            } else if (progress < dissolveEnd) {
-                const dissolveProgress = (progress - dissolveStart) / (dissolveEnd - dissolveStart);
-                dissolveOpacity = 1 - dissolveProgress;
-            } else {
-                dissolveOpacity = 0;
-            }
-
-            // Calculate text opacity (0 -> 1)
-            let textOpacity;
-            if (progress < textStart) {
-                textOpacity = 0;
-            } else if (progress < textEnd) {
-                const textProgress = (progress - textStart) / (textEnd - textStart);
-                textOpacity = textProgress;
-            } else {
-                textOpacity = 1;
-            }
-
-            // Apply calculated opacities
-            topImage.style.opacity = dissolveOpacity;
-            textOverlay.style.opacity = textOpacity;
-            darkOverlay.style.opacity = textOpacity;
-
-            // Update debug display
-            document.getElementById('debugProgress').textContent = (progress * 100).toFixed(1);
-            document.getElementById('debugTransition').textContent = ((1 - dissolveOpacity) * 100).toFixed(1);
-            document.getElementById('debugText').textContent = (textOpacity * 100).toFixed(1);
-
-            // Determine and display current phase
-            if (progress < textStart) {
-                document.getElementById('debugPhase').textContent = 'Dissolve Only';
-            } else if (progress < dissolveEnd) {
-                document.getElementById('debugPhase').textContent = 'Both (Overlap)';
-            } else if (progress < textEnd) {
-                document.getElementById('debugPhase').textContent = 'Text Only';
-            } else {
-                document.getElementById('debugPhase').textContent = 'Complete';
-            }
-        }
-
-        window.addEventListener('scroll', handleScroll);
-        handleScroll(); // Initial call
-
-        // Set navbar height dynamically
-        function setNavbarHeight() {
-            const navbar = document.querySelector('nav');
-            if (navbar) {
-                const height = navbar.offsetHeight;
-                document.documentElement.style.setProperty('--navbar-height', `${height}px`);
-                updateDissolveLayout();
-            }
-        }
-
-        // Set immediately after navbar loads (components.js inserts it)
-        // Use a small delay to ensure navbar is rendered
-        setTimeout(setNavbarHeight, 50);
-
-        // Update on window resize
-        window.addEventListener('resize', () => {
-            setNavbarHeight();
-            updateDissolveLayout();
-        });
-        window.addEventListener('load', updateDissolveLayout);
-
-        if (document.fonts && typeof document.fonts.ready === 'object') {
-            document.fonts.ready.then(updateDissolveLayout);
-        }
-    </script>
 </body>
 </html>

@@ -41,6 +41,9 @@
                     closeIcon.classList.toggle('hidden');
                 });
             }
+
+            // Lets pages that depend on the navbar's size (the homepage hero) measure it
+            document.dispatchEvent(new CustomEvent('navbar:loaded'));
         } catch (error) {
             console.error('Error loading navbar:', error);
         }
