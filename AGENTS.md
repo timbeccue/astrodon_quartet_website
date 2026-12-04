@@ -102,8 +102,9 @@ Both use the key `"concerts"` (not `"events"`):
       "city": "City, ST",           // optional but expected for concerts: shown as the label on each concert card; the code after the last comma (state/province) drives the region filter. Omit for private venues with no public place
       "google-maps": "https://...", // optional
       "info": "https://...",        // optional
+      "end-date": "YYYY-MM-DD",     // optional: last day of a multi-day event; only used as endDate in JSON-LD
       "note": "Special note",       // optional
-      "admission": "free",          // optional: "free" | "tickets" | "rsvp" — renders a badge on the concert card; "free" also sets isAccessibleForFree in JSON-LD
+      "admission": "free",          // optional: "free" | "tickets" | "rsvp" — renders a badge on the concert card; "free" also sets isAccessibleForFree and a zero-price offer in JSON-LD; "tickets"/"rsvp" add an offer linking to `info`
       "featured": true,             // optional: homepage shows the soonest upcoming featured concert, or the soonest overall if none are flagged; no effect in outreach-data.json
       "description": "1-2 sentences about the event",  // optional
       "program": [                  // optional
@@ -208,7 +209,7 @@ Every page follows this head structure:
 ### SEO Structured Data (JSON-LD)
 
 - **MusicGroup**: static `<script type="application/ld+json">` block duplicated in the heads of `index.html` and `about.html` (members, socials, location). If member info changes, update both.
-- **MusicEvent**: generated at runtime from `concerts-data.json` by `injectConcertSchema(upcoming)` in `utils.js` — called by `concerts.js` and `home.js`. Stays in sync automatically when concert data changes.
+- **MusicEvent**: generated at runtime from `concerts-data.json` by `injectConcertSchema(upcoming)` in `utils.js` — called by `concerts.js` and `home.js`. Stays in sync automatically when concert data changes. Each event carries a description (the concert's `description`, or one built from venue, program and note), the site preview image, a `PostalAddress` built from `city` (street and postal code are read from the `google-maps` query when it reads "Venue, 123 Street, City, ST 12345"), `workPerformed` for program items that name a work, and `offers` from `admission`. Start times have no end time in the data, so `endDate` is only set from `end-date`. Community events in `outreach-data.json` get no schema: they are mostly school visits and tours without a public venue.
 
 ---
 
