@@ -172,7 +172,7 @@ The site is black on white with a small set of accents.
 
 Photos are served as resized WebP variants named `<name>-<width>.webp`, stored beside the full-size original and listed in the `<img>`'s `srcset` with a `sizes` hint. Every `<img>` carries `width`/`height` (the largest variant's dimensions) so the page doesn't shift as it loads. The first photo on a page gets `fetchpriority="high"`; everything below it gets `loading="lazy" decoding="async"`.
 
-- Widths in use: 800/1600/2400 for full-width photos, 600/1200 for half-width portraits on the media page, 400/800/1000 for profile photos, and a single 900 for the concerts banner (whose original is only 1807px wide).
+- Widths in use: 800/1600/2400 for full-width photos, 600/1200 for half-width portraits on the media page, 400/800/1000 for profile photos, and 900/1300 for the concerts banner (whose original is only 1824px wide).
 - The lightboxes on `media.html` and `community.html` open the full-size original, so keep it.
 - Community gallery tiles use `<name>-thumb.webp` (shorter side 800px) in the `src` field of `galleryImages` in `community.js`; `fullSize` stays the original.
 - To add or replace a photo, regenerate its variants with ImageMagick, e.g. `magick photo.webp -strip -resize 1600x -quality 80 -define webp:method=6 photo-1600.webp` (thumbs: `-resize '800x800^'`), and update `width`/`height` if the aspect ratio changed.
