@@ -31,11 +31,72 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="assets/favicon/site.webmanifest">
+    <!-- Structured data for the embedded performance videos. Titles, upload dates and
+         durations match the YouTube uploads; update this block when a video is added or swapped. -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "VideoObject",
+                "name": "Astrodon Quartet - Mendelssohn String Quartet No. 4 in E minor, Op. 44, No. 2",
+                "description": "The Astrodon Quartet performs Felix Mendelssohn's String Quartet No. 4 in E minor, Op. 44, No. 2, at the Calidore String Quartet Seminar 2026 in Gore Recital Hall, University of Delaware.",
+                "thumbnailUrl": [
+                    "https://i.ytimg.com/vi/Yn3rLLeE2mk/maxresdefault.jpg",
+                    "https://i.ytimg.com/vi/Yn3rLLeE2mk/hqdefault.jpg"
+                ],
+                "uploadDate": "2026-02-24T14:52:39-08:00",
+                "duration": "PT27M6S",
+                "embedUrl": "https://www.youtube.com/embed/Yn3rLLeE2mk",
+                "url": "https://www.youtube.com/watch?v=Yn3rLLeE2mk"
+            },
+            {
+                "@type": "VideoObject",
+                "name": "Astrodon Quartet - Wijeratne, \"Two Pop Songs on Antique Poems\"",
+                "description": "The Astrodon Quartet performs Dinuk Wijeratne's Two Pop Songs on Antique Poems. Recorded February 21, 2026.",
+                "thumbnailUrl": [
+                    "https://i.ytimg.com/vi/-ZzDk6XXI9Q/maxresdefault.jpg",
+                    "https://i.ytimg.com/vi/-ZzDk6XXI9Q/hqdefault.jpg"
+                ],
+                "uploadDate": "2026-02-25T11:07:52-08:00",
+                "duration": "PT14M35S",
+                "embedUrl": "https://www.youtube.com/embed/-ZzDk6XXI9Q",
+                "url": "https://www.youtube.com/watch?v=-ZzDk6XXI9Q"
+            },
+            {
+                "@type": "VideoObject",
+                "name": "Astrodon Quartet - Beethoven, Quartet No. 3 in D major, Op. 18, No. 3",
+                "description": "The Astrodon Quartet performs Ludwig van Beethoven's String Quartet No. 3 in D major, Op. 18, No. 3.",
+                "thumbnailUrl": [
+                    "https://i.ytimg.com/vi/_H_1V2zYenE/maxresdefault.jpg",
+                    "https://i.ytimg.com/vi/_H_1V2zYenE/hqdefault.jpg"
+                ],
+                "uploadDate": "2026-02-25T11:07:50-08:00",
+                "duration": "PT21M41S",
+                "embedUrl": "https://www.youtube.com/embed/_H_1V2zYenE",
+                "url": "https://www.youtube.com/watch?v=_H_1V2zYenE"
+            },
+            {
+                "@type": "VideoObject",
+                "name": "Astrodon Quartet - Shostakovich, String Quartet No. 8 in C minor, Op. 110",
+                "description": "The Astrodon Quartet performs Dmitri Shostakovich's String Quartet No. 8 in C minor, Op. 110, at the Too Many Notes Chamber Music Series on November 22, 2025.",
+                "thumbnailUrl": [
+                    "https://i.ytimg.com/vi/6iDi7RwlKDg/maxresdefault.jpg",
+                    "https://i.ytimg.com/vi/6iDi7RwlKDg/hqdefault.jpg"
+                ],
+                "uploadDate": "2025-12-12T20:23:33-08:00",
+                "duration": "PT22M29S",
+                "embedUrl": "https://www.youtube.com/embed/6iDi7RwlKDg",
+                "url": "https://www.youtube.com/watch?v=6iDi7RwlKDg"
+            }
+        ]
+    }
+    </script>
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="components/components.js"></script>
+    <script src="components/components.js" defer></script>
     <style>
         /* Aspect ratio container for YouTube videos */
         .video-container {
@@ -100,7 +161,7 @@
                     <div class="video-container">
                         <iframe
                             src="https://www.youtube.com/embed/Yn3rLLeE2mk"
-                            title="YouTube video player"
+                            title="Astrodon Quartet - Mendelssohn String Quartet No. 4 in E minor, Op. 44, No. 2"
                             loading="lazy"
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -116,7 +177,7 @@
                     <div class="video-container">
                         <iframe
                             src="https://www.youtube.com/embed/-ZzDk6XXI9Q"
-                            title="YouTube video player"
+                            title="Astrodon Quartet - Wijeratne, &quot;Two Pop Songs on Antique Poems&quot;"
                             loading="lazy"
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -132,7 +193,7 @@
                     <div class="video-container">
                         <iframe
                             src="https://www.youtube.com/embed/_H_1V2zYenE"
-                            title="YouTube video player"
+                            title="Astrodon Quartet - Beethoven, Quartet No. 3 in D major, Op. 18, No. 3"
                             loading="lazy"
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -148,7 +209,7 @@
                     <div class="video-container">
                         <iframe
                             src="https://www.youtube.com/embed/6iDi7RwlKDg"
-                            title="YouTube video player"
+                            title="Astrodon Quartet - Shostakovich, String Quartet No. 8 in C minor, Op. 110"
                             loading="lazy"
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

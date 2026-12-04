@@ -17,7 +17,7 @@ Static website for the Astrodon Quartet, a professional string quartet, currentl
 | Markup | HTML5 | One file per page |
 | Styles | Tailwind CSS v3 | **Compiled locally** — not CDN |
 | Fonts | Google Fonts | Manrope (body), Fugaz One (hero display) |
-| Icons | Lucide (CDN) | `lucide.createIcons()` after DOM updates. The homepage does not load Lucide; `home.js` inlines the four icons it needs |
+| Icons | Lucide (CDN, pinned to 1.87.0) | `lucide.createIcons()` after DOM updates. The homepage does not load Lucide; `home.js` inlines the four icons it needs |
 | JS | Vanilla ES6+ | No framework, no bundler |
 | Data | JSON files | Editable without code changes |
 | Build | npm + Tailwind CLI | Node.js required |
@@ -188,17 +188,17 @@ Every page follows this head structure:
 
 ```html
 <title>Page Name | Astrodon Quartet</title>
-<meta name="description" content="...">
+<meta name="description" content="...">   <!-- keep to about 160 characters; Google cuts longer ones -->
 <link rel="canonical" href="https://www.astrodonquartet.com/<page>">
 <!-- Open Graph + Twitter blocks (same title/description, www extensionless URLs) -->
 <link rel="stylesheet" href="assets/css/styles.css">
 <!-- Google Fonts (Manrope + Fugaz One) -->
-<script src="https://unpkg.com/lucide@latest"></script>
-<script src="components/components.js"></script>
+<script src="https://unpkg.com/lucide@1.87.0/dist/umd/lucide.min.js" defer></script>   <!-- only on pages that use Lucide icons -->
+<script src="components/components.js" defer></script>
 <!-- page-specific scripts -->
 ```
 
-`index.html` differs: it has no Lucide script, and loads `components/components.js`, `utils.js` and `home.js` with `defer`.
+Every external script is loaded with `defer`, including the page scripts at the end of `<body>` (`utils.js`, `concerts.js`, `community.js`), so they run in document order after Lucide and nothing blocks rendering. Don't drop `defer` from just one of them: a non-deferred page script would run before Lucide has loaded. Lucide is pinned to an exact version so an upstream release can't change the icons; bump the version in `concerts.html`, `community.html` and here together. `index.html` has no Lucide script.
 
 **Canonical URL rule**: always `https://www.astrodonquartet.com/<page>` — www host, no `.html` extension (Cloudflare Pages redirects the apex domain and `.html` URLs to this form). Applies to canonicals, og:url, twitter:url, and `sitemap.xml`. When adding a page, add it to `sitemap.xml`.
 
@@ -218,6 +218,7 @@ Tapping "Astrodon" in the footer copyright (`#footer-astrodon`), typing "astrodo
 
 - **MusicGroup**: static `<script type="application/ld+json">` block duplicated in the heads of `index.html` and `about.html` (members, socials, location). If member info changes, update both.
 - **MusicEvent**: generated at runtime from `concerts-data.json` by `injectConcertSchema(upcoming)` in `utils.js` — called by `concerts.js` and `home.js`. Stays in sync automatically when concert data changes. Each event carries a description (the concert's `description`, or one built from venue, program and note), the site preview image, a `PostalAddress` built from `city` (street and postal code are read from the `google-maps` query when it reads "Venue, 123 Street, City, ST 12345"), `workPerformed` for program items that name a work, and `offers` from `admission`. Start times have no end time in the data, so `endDate` is only set from `end-date`. Community events in `outreach-data.json` get no schema: they are mostly school visits and tours without a public venue.
+- **VideoObject**: static block in the head of `media.html`, one entry per embedded YouTube video (name, description, thumbnail, upload date, duration, embed URL). The values match the YouTube uploads; when a video is added or swapped, update the block and the iframe's `title`.
 
 ---
 
