@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Static website for the Astrodon Quartet, a professional string quartet in residence at the University of Colorado Boulder (founded in Baltimore, MD). The site showcases concerts, musician bios, community outreach work, and contact info.
+Static website for the Astrodon Quartet, a professional string quartet, currently the graduate quartet in residence at the University of Colorado Boulder (founded in Baltimore, MD). The site showcases concerts, musician bios, community outreach work, and contact info.
 
 **Production URL**: https://www.astrodonquartet.com  
 **Deployed on**: Cloudflare Pages (www + extensionless canonical URLs)  
@@ -35,14 +35,13 @@ Input: `assets/css/tailwind-input.css` → Output: `assets/css/styles.css` (link
 
 ### Running Locally
 
-Requires a local server for `fetch()` to work:
+Use the bundled preview server, which behaves like Cloudflare Pages (`/about` serves `about.html`; unknown paths serve `404.html` with a 404 status):
 
 ```bash
-python3 -m http.server 8000
-# or: npx serve
+python3 dev-server.py 8000
 ```
 
-Then open `http://localhost:8000`.
+Then open `http://localhost:8000`. Plain `python3 -m http.server` won't work: the nav links are extensionless.
 
 ---
 
@@ -57,6 +56,9 @@ Then open `http://localhost:8000`.
 ├── community.html         # Outreach and education activities
 ├── media.html             # Photo gallery, press materials, videos
 ├── contact.html           # Contact form / booking info
+├── 404.html               # Not-found page (noindex). Without it Cloudflare Pages serves index.html with a 200 for unknown URLs
+├── _headers               # Cloudflare Pages headers: X-Robots-Tag noindex for non-page files (components, AGENTS.md, package.json, ...)
+├── dev-server.py          # Local preview server (extensionless URLs + 404.html)
 ├── utils.js               # Shared: formatDate, parseConcertDateTime, sortConcertsByDateTime, injectConcertSchema
 ├── concerts.js            # Concerts page: filter/sort/render logic
 ├── community.js           # Community page: filter/sort/render logic
@@ -154,6 +156,16 @@ Two stacked photos (`.hero-image`, plain walls on top of graffiti walls) cross-f
 - The hero photos are `<img>` tags with `srcset` pointing at `assets/images/hero/`. To change a photo, export it at 1000, 1600 and 2400px wide; both photos must share the same framing.
 - With `prefers-reduced-motion: reduce`, nothing pins or fades: the page shows the graffiti photo with the title.
 
+### Accent Colours
+
+The site is black on white with four accent paints sampled from the Graffiti Alley photos, defined as `alley-blue`, `alley-orchid`, `alley-lime` and `alley-yellow` in `tailwind.config.js`.
+
+- **Yellow means "you are here"**: the underline on the current nav link, the active tab, the "Next Concert" tag, and text selection.
+- **Blue means "you can act on this"**: link and button hover, focus rings, and the small month labels and icons on concert cards. It is the only one of the four dark enough for text on white.
+- **Four strings**: the footer opens with four lines, thin to thick, one per player (violin I blue, violin II orchid, viola lime, cello yellow). `setupFooterStrings()` in `components.js` makes each one twang when the pointer crosses it (off under `prefers-reduced-motion`). On `about.html` each musician's instrument label carries their string (`.string .string-1` to `.string-4`).
+- Admission badges use the same paints (free lime, ticketed yellow, RSVP blue).
+- `.nav-link`, `.string`, `.footer-strings` and `.tab-button` styles live in `assets/css/tailwind-input.css`.
+
 ### HTML Page Template
 
 Every page follows this head structure:
@@ -173,6 +185,10 @@ Every page follows this head structure:
 `index.html` differs: it has no Lucide script, and loads `components/components.js`, `utils.js` and `home.js` with `defer`.
 
 **Canonical URL rule**: always `https://www.astrodonquartet.com/<page>` — www host, no `.html` extension (Cloudflare Pages redirects the apex domain and `.html` URLs to this form). Applies to canonicals, og:url, twitter:url, and `sitemap.xml`. When adding a page, add it to `sitemap.xml`.
+
+**Internal links**: link to pages with root-absolute extensionless URLs (`/concerts`, not `concerts.html`), so no click goes through a redirect. `components.js` fetches the navbar and footer by root-absolute path too, and `404.html` uses root-absolute asset paths because it is served at whatever URL was requested.
+
+**Headings**: every page has exactly one `<h1>`. On `about.html`, `concerts.html` and `media.html` it is visually hidden (`sr-only`) because the design has no visible page title.
 
 ### Email Signup (Kit)
 
