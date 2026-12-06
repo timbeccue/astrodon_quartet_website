@@ -55,6 +55,18 @@ function parseConcertDateTime(dateString, timeString) {
 }
 
 /**
+ * Stable anchor for a concert on the concerts page: its date plus its name as
+ * a slug ("2026-12-12-unlv-chamber-music-series"). Used as the card's id, so
+ * /concerts#<anchor> links straight to it.
+ * @param {Object} concert - Concert object with date and name
+ * @returns {string} Anchor id
+ */
+function getConcertAnchor(concert) {
+    const slug = concert.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return `${concert.date}-${slug}`;
+}
+
+/**
  * Venue plus city for calendar entries and structured data. Appends the
  * concert's "city" when the location text doesn't already include it
  * (e.g. "Grusin Music Hall, University of Colorado Boulder" + "Boulder, CO").
@@ -185,7 +197,7 @@ function injectConcertSchema(upcomingConcerts) {
         }
 
         const address = getConcertAddress(concert);
-        const eventUrl = concert.info || 'https://www.astrodonquartet.com/concerts';
+        const eventUrl = concert.info || `https://www.astrodonquartet.com/concerts#${getConcertAnchor(concert)}`;
 
         const event = {
             '@type': 'MusicEvent',

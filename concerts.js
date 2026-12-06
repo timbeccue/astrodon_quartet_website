@@ -21,6 +21,9 @@ async function loadConcerts() {
 
         // Add MusicEvent structured data for search engines (from utils.js)
         injectConcertSchema(upcoming);
+
+        // Cards only exist now, so the browser's own jump to #anchor missed them
+        showConcertFromHash();
     } catch (error) {
         console.error('Error loading concerts:', error);
         document.getElementById('upcoming-concerts').innerHTML = '<p class="text-center text-gray-400 p-8 italic">Error loading concerts data.</p>';
@@ -334,6 +337,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
         : '';
 
     const calendarHTML = createCalendarMenuHTML(concert);
+    const shareHTML = isUpcoming ? createShareButtonHTML(concert) : '';
 
     const badge = ADMISSION_BADGES[concert.admission];
     const badgeHTML = badge
@@ -351,7 +355,7 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
         ? '<span class="text-xs font-bold tracking-widest uppercase text-gray-900 bg-mark px-1.5 py-0.5 rounded-sm">Next Concert</span>'
         : '';
     const eyebrowHTML = nextConcertHTML || cityHTML
-        ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mb-1">${nextConcertHTML}${cityHTML}</div>`
+        ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 mb-1 ${shareHTML ? 'pr-8' : ''}">${nextConcertHTML}${cityHTML}</div>`
         : '';
     const titleClasses = featured ? 'text-2xl md:text-3xl font-bold' : 'text-lg md:text-xl font-semibold';
 
@@ -364,11 +368,12 @@ function createConcertCard(concert, { featured = false, showYear = false } = {})
         : '';
 
     return `
-        <div class="bg-white rounded-lg flex items-start gap-3 md:gap-4 ${cardClasses}">
+        <div id="${getConcertAnchor(concert)}" class="concert-card relative scroll-mt-24 bg-white rounded-lg flex items-start gap-3 md:gap-4 transition-shadow duration-700 ${cardClasses}">
+            ${shareHTML}
             ${createDateBlockHTML(concert.date, { featured, showYear })}
             <div class="min-w-0 flex-1">
                 ${eyebrowHTML}
-                <h3 class="${titleClasses} text-gray-900">${concert.name}</h3>
+                <h3 class="${titleClasses} text-gray-900 ${shareHTML ? 'pr-8' : ''}">${concert.name}</h3>
                 ${timeAndPlaceHTML ? `<p class="text-sm md:text-base text-gray-600 mt-1 mb-2">${timeAndPlaceHTML}</p>` : ''}
                 ${descriptionHTML}
                 <div class="flex flex-col gap-1.5 text-sm">
@@ -408,6 +413,79 @@ function createProgramHTML(program) {
                 <i data-lucide="music" class="w-4 h-4 text-gray-500 flex-shrink-0 mt-0.5"></i>
                 <span class="text-sm">${programItems}</span>
             </div>`;
+}
+
+// Link to one concert: the concerts page plus the card's anchor
+function getConcertShareUrl(anchor) {
+    return new URL(`/concerts#${anchor}`, window.location.origin).href;
+}
+
+// "Share" button. On phones it opens the system share sheet; elsewhere it
+// copies the concert's link. Handled by the delegated listener in DOMContentLoaded.
+function createShareButtonHTML(concert) {
+    const text = [concert.name, formatDate(concert.date), concert.city].filter(Boolean).join(' · ');
+    const attr = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    // Icon only, pinned to the card's top-right corner, apart from the
+    // attend actions (details, calendar). The label only shows to confirm a copied link.
+    return `<button type="button" class="share-button absolute z-10 top-2 right-2 md:top-3 md:right-3 inline-flex items-center gap-1 p-1.5 text-xs text-gray-400 bg-white rounded-md hover:text-accent hover:bg-gray-50 transition-colors" data-anchor="${getConcertAnchor(concert)}" data-share-text="${attr(text)}" title="Share this concert">
+                <i data-lucide="share" class="w-4 h-4"></i>
+                <span class="share-label sr-only" aria-live="polite">Share ${attr(concert.name)}</span>
+            </button>`;
+}
+
+async function shareConcert(button) {
+    const url = getConcertShareUrl(button.dataset.anchor);
+    const text = button.dataset.shareText;
+
+    // The share sheet suits phones; on a desktop a copied link is what people expect
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        try {
+            await navigator.share({ title: `${text} — Astrodon Quartet`, url });
+            return;
+        } catch (error) {
+            if (error.name === 'AbortError') return;   // closed the sheet
+        }
+    }
+
+    const label = button.querySelector('.share-label');
+    const idleText = button.dataset.idleLabel ||= label.textContent;   // survives a second click mid-confirmation
+    try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Link copied';
+    } catch (error) {
+        // No clipboard access (old browser or insecure page): put the link in the address bar instead
+        history.replaceState(null, '', `#${button.dataset.anchor}`);
+        label.textContent = 'Link in address bar';
+    }
+    label.classList.remove('sr-only');
+    clearTimeout(button.shareTimer);
+    button.shareTimer = setTimeout(() => {
+        label.textContent = idleText;
+        label.classList.add('sr-only');
+    }, 2500);
+}
+
+// Show the concert named in the URL hash (/concerts#2026-12-12-...):
+// open its tab, clear a region filter that hides it, scroll to it and
+// briefly highlight it.
+function showConcertFromHash() {
+    const anchor = decodeURIComponent(window.location.hash.slice(1));
+    if (!anchor) return;
+
+    let card = document.getElementById(anchor);
+    if (!card && activeRegion) {
+        activeRegion = '';
+        renderUpcoming();
+        card = document.getElementById(anchor);
+    }
+    if (!card || !card.classList.contains('concert-card')) return;
+
+    const panel = card.closest('.tab-panel');
+    if (panel) switchTab(panel.id.replace('-concerts', ''));
+
+    card.scrollIntoView({ block: 'start' });
+    card.classList.add('ring-4', 'ring-mark');
+    setTimeout(() => card.classList.remove('ring-4', 'ring-mark'), 2500);
 }
 
 // Switch between tabs
@@ -465,6 +543,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeCalendarMenus();
     });
+
+    // Share buttons: delegated so they survive card re-renders
+    document.addEventListener('click', (e) => {
+        const button = e.target.closest('.share-button');
+        if (button) shareConcert(button);
+    });
+
+    window.addEventListener('hashchange', showConcertFromHash);
 
     // Region filter chips: delegated because the row re-renders on each click
     document.getElementById('region-filter').addEventListener('click', (e) => {
