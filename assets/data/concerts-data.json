@@ -446,7 +446,21 @@
       "location": "University of Nevada, Las Vegas, NV",
       "city": "Las Vegas, NV",
       "end-date": "2027-03-05",
-      "note": "March 4–5"
+      "note": "March 4–5",
+      "program": [
+        {
+          "composer": "Johannes Brahms",
+          "work": "String Quartet No. 3 in B-flat major, Op. 67"
+        },
+        {
+          "composer": "Kevin Lau",
+          "work": "The Train to Improbable Places"
+        },
+        {
+          "composer": "Béla Bartók",
+          "work": "String Quartet No. 4, Sz. 91"
+        }
+      ]
     },
     {
       "name": "The Music Room Chamber Players Series",
